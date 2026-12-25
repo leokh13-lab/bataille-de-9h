@@ -4,7 +4,7 @@ self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
 self.addEventListener("push", (e) => {
   const m = e.data ? e.data.json() : { titre: "La Bataille de 9h", texte: "Ta bataille du jour est arrivée." };
   e.waitUntil(self.registration.showNotification(m.titre, {
-    body: m.texte, icon: "/icone-192.png", tag: "bataille-" + m.jour, data: { jour: m.jour },
+    body: m.texte, icon: "/icone-192.png", data: { jour: m.jour },
   }));
 });
 

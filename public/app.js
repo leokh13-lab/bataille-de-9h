@@ -56,11 +56,12 @@ $("suivant").onclick = () => afficher(voisins.suivant);
 const iphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const installee = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
 
-function carte(titre, texte, { etapes = false, bouton = false } = {}) {
+function carte(titre, texte, { etapes = false, bouton = false, essai = false } = {}) {
   $("i-titre").textContent = titre;
   $("i-texte").textContent = texte;
   $("i-etapes").hidden = !etapes;
   $("activer").hidden = !bouton;
+  $("essayer").hidden = !essai;
   $("inscription").hidden = false;
 }
 
@@ -68,7 +69,9 @@ async function api(methode, corps) {
   const r = await fetch("/api/abonnement", {
     method: methode, headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps),
   });
-  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).erreur || "Le serveur ne répond pas. Réessaie.");
+  if (r.ok) return;
+  const d = await r.json().catch(() => ({}));
+  throw Object.assign(new Error(d.erreur || "Le serveur ne répond pas. Réessaie."), { perime: d.perime });
 }
 
 const octets = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
@@ -77,6 +80,20 @@ let sw, cle;
 function proposer() {
   $("arreter").hidden = true;
   carte("Une bataille au réveil ?", "Chaque matin à 9h, heure de Paris, une grande bataille débarque sur ton écran. La première arrive tout de suite.", { bouton: true });
+}
+
+function enrole() {
+  carte("Te voilà enrôlé", "La prochaine bataille arrive à 9h, heure de Paris. Un doute ? Fais un essai.", { essai: true });
+  $("arreter").hidden = false;
+}
+
+const PARTIE = "C'est parti ! Si rien ne s'affiche d'ici dix secondes, regarde Réglages › Notifications › Bataille 9h, et coupe le mode Concentration.";
+
+// L'inscription du téléphone est morte ou liée à une ancienne clé : on repart de zéro.
+async function recommencer(abo) {
+  await abo.unsubscribe();
+  proposer();
+  $("etat").textContent = "Ton inscription avait expiré. Touche « Activer » pour la refaire.";
 }
 
 async function initialiser() {
@@ -95,8 +112,15 @@ async function initialiser() {
   }
   const abo = await sw.pushManager.getSubscription();
   if (!abo) return proposer();
-  $("arreter").hidden = false;
-  await api("POST", abo).catch(() => {}); // réinscrit l'appareil si le serveur l'avait perdu
+  const sienne = abo.options?.applicationServerKey;
+  if (sienne && String(new Uint8Array(sienne)) !== String(octets(cle))) return recommencer(abo);
+  enrole();
+  try {
+    await api("POST", abo); // réinscrit l'appareil si le serveur l'avait perdu
+  } catch (e) {
+    if (e.perime) return recommencer(abo);
+    $("etat").textContent = e.message;
+  }
 }
 
 $("activer").onclick = async () => {
@@ -107,14 +131,32 @@ $("activer").onclick = async () => {
       throw new Error("Autorisation refusée. Tu peux la changer dans Réglages › Notifications.");
     }
     const abo = await sw.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: octets(cle) });
+    enrole();
     await api("POST", abo);
-    carte("Te voilà enrôlé", "La prochaine bataille arrive à 9h, heure de Paris.");
-    $("etat").textContent = "";
-    $("arreter").hidden = false;
+    $("etat").textContent = PARTIE;
   } catch (e) {
     $("etat").textContent = e.message;
   }
   $("activer").disabled = false;
+};
+
+$("essayer").onclick = async () => {
+  $("essayer").disabled = true;
+  $("etat").textContent = "Envoi…";
+  let abo;
+  try {
+    abo = await sw.pushManager.getSubscription();
+    if (!abo || Notification.permission !== "granted") {
+      proposer();
+      throw new Error("Les notifications ne sont plus actives. Touche « Activer ».");
+    }
+    await api("POST", { ...abo.toJSON(), essai: true });
+    $("etat").textContent = PARTIE;
+  } catch (e) {
+    if (e.perime) await recommencer(abo);
+    else $("etat").textContent = e.message;
+  }
+  $("essayer").disabled = false;
 };
 
 $("arreter").onclick = async () => {

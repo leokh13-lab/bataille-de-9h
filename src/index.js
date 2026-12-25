@@ -91,23 +91,25 @@ export class Abonnes {
   async abonner(corps, origine) {
     if (!abonnementValide(corps)) return json({ erreur: "Abonnement invalide." }, 400);
     const cle = await cleDe(corps.endpoint);
-    if (await this.stockage.get(cle)) return json({ ok: true });
-    if ((await this.stockage.list({ prefix: "abo:" })).size >= MAX_ABONNES) {
+    const connu = await this.stockage.get(cle);
+    // Déjà servi : pas de seconde bienvenue, sauf si la personne demande un essai.
+    if (connu?.dernier && !corps.essai) return json({ ok: true });
+    if (!connu && (await this.stockage.list({ prefix: "abo:" })).size >= MAX_ABONNES) {
       return json({ erreur: "La liste est complète." }, 409);
     }
     await this.stockage.put("origine", origine);
     const abonne = { endpoint: corps.endpoint, keys: { p256dh: corps.keys.p256dh, auth: corps.keys.auth } };
     await this.stockage.put(cle, abonne);
-    const ok = await this.notifier(cle, abonne, jourCourant(new Date()), origine);
-    return ok ? json({ ok: true })
-      : json({ erreur: "La notification de bienvenue n'est pas passée. Réessaie dans un instant." }, 502);
+    const r = await this.notifier(cle, abonne, jourCourant(new Date()), origine);
+    return r.ok ? json({ ok: true })
+      : json({ erreur: `La notification n'est pas partie (${r.detail}).`, perime: r.perime }, 502);
   }
 
   async diffuser(jour) {
     const origine = await this.stockage.get("origine");
     const abonnes = [...await this.stockage.list({ prefix: "abo:" })].filter(([, a]) => a.dernier !== jour);
     const resultats = await Promise.all(abonnes.map(([cle, a]) => this.notifier(cle, a, jour, origine)));
-    return { envoyees: resultats.filter(Boolean).length, echecs: resultats.filter((r) => !r).length };
+    return { envoyees: resultats.filter((r) => r.ok).length, echecs: resultats.filter((r) => !r.ok).length };
   }
 
   async notifier(cle, abonne, jour, origine) {
@@ -116,15 +118,18 @@ export class Abonnes {
       if (r.ok) {
         // Relit avant d'écrire : la personne a pu se désabonner pendant l'envoi.
         if (await this.stockage.get(cle)) await this.stockage.put(cle, { ...abonne, dernier: jour });
-        return true;
+        return { ok: true };
       }
-      console.error("Push refusé", r.status, (await r.text()).slice(0, 200));
+      const detail = `${r.status} ${(await r.text()).slice(0, 200)}`.trim();
+      console.error("Push refusé", detail);
       // 404 / 410 : l'appli a été supprimée du téléphone.
-      if (r.status === 404 || r.status === 410) await this.stockage.delete(cle);
+      const perime = r.status === 404 || r.status === 410;
+      if (perime) await this.stockage.delete(cle);
+      return { ok: false, perime, detail };
     } catch (e) {
       console.error("Push impossible", e.message);
+      return { ok: false, perime: false, detail: e.message };
     }
-    return false;
   }
 }
 

@@ -110,6 +110,23 @@ test("inscription : message déchiffrable par le téléphone et signature valide
   assert.equal(infos.sub, "https://appli.exemple");
 });
 
+test("essai : renvoie une notification, et dit pourquoi quand ça échoue", async (t) => {
+  const { r } = await registre();
+  const { abo } = telephone("a");
+  let statut = 403;
+  const appels = simulerPush(t, () => statut);
+  const rate = await poster(r, abo);
+  assert.equal(rate.status, 502);
+  assert.match((await rate.json()).erreur, /403/);
+  statut = 201;
+  assert.equal((await poster(r, abo)).status, 200);
+  assert.equal(appels.length, 2, "une bienvenue ratée est retentée");
+  await poster(r, { ...abo, essai: true });
+  assert.equal(appels.length, 3);
+  statut = 410;
+  assert.equal((await (await poster(r, { ...abo, essai: true })).json()).perime, true);
+});
+
 test("diffusion : sans doublon, rattrape les échecs, oublie les applis supprimées", async (t) => {
   const { r, m } = await registre();
   let statuts = {};

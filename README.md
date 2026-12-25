@@ -23,7 +23,7 @@ Ne change plus d'adresse ensuite : chaque ami devrait se réinscrire.
 1. Ouvrir l'adresse dans Safari.
 2. Partager › **Sur l'écran d'accueil** › Ajouter.
 3. Ouvrir l'appli depuis l'icône, toucher **Activer les notifications**. Une première notification
-   arrive aussitôt.
+   arrive aussitôt. Un doute ? Le bouton **M'envoyer un essai** en renvoie une et affiche l'erreur éventuelle.
 
 ## Modifier
 
