@@ -1,1 +1,32 @@
-# bataille-de-9h
+# La Bataille de 9h
+
+Appli web à installer sur l'écran d'accueil de l'iPhone (iOS 16.4+). Chaque matin à 9h, heure de
+Paris, elle envoie une notification avec une grande bataille de l'histoire. Un toucher ouvre le récit
+complet.
+
+Elle tourne sur Cloudflare Workers et reste dans les limites du forfait gratuit (45 abonnés maximum).
+Les clés de notification sont créées toutes seules au premier lancement.
+
+## Mise en ligne sans terminal
+
+1. Crée un compte gratuit sur <https://dash.cloudflare.com>.
+2. Dans **Workers & Pages**, crée une application en important ce dépôt GitHub.
+3. Garde le nom `bataille-de-9h` et la commande de déploiement `npx wrangler deploy`, puis valide.
+4. Ouvre l'adresse `https://bataille-de-9h.<ton-compte>.workers.dev`.
+
+Avec un terminal : `npm install`, puis `npx wrangler deploy`.
+
+Ne change plus d'adresse ensuite : chaque ami devrait se réinscrire.
+
+## Sur chaque iPhone
+
+1. Ouvrir l'adresse dans Safari.
+2. Partager › **Sur l'écran d'accueil** › Ajouter.
+3. Ouvrir l'appli depuis l'icône, toucher **Activer les notifications**. Une première notification
+   arrive aussitôt.
+
+## Modifier
+
+- Batailles : `src/batailles.js`. Il y en a 60, puis le cycle recommence.
+- Heure : `HEURE` dans `src/calendrier.js` **et** `crons` (en UTC) dans `wrangler.jsonc`.
+- Tests : `npm test`. En local : `npm run dev`.

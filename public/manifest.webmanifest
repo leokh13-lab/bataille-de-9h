@@ -1,0 +1,15 @@
+{
+  "name": "La Bataille de 9h",
+  "short_name": "Bataille 9h",
+  "lang": "fr",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#e8edf0",
+  "theme_color": "#a91f2e",
+  "icons": [
+    { "src": "/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icone-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

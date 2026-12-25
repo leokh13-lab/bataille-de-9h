@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Bataille de 9h</title>
+<meta name="description" content="Chaque matin à 9h, une grande bataille de l'histoire racontée sur ton téléphone.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#a91f2e">
+<meta name="apple-mobile-web-app-title" content="Bataille 9h">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icone-180.png">
+<link rel="icon" href="/icone-192.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <p class="marque">La Bataille de 9h</p>
+  <p id="jour"></p>
+</header>
+
+<main>
+  <section id="inscription" hidden>
+    <h2 id="i-titre"></h2>
+    <p id="i-texte"></p>
+    <ol id="i-etapes" hidden>
+      <li>Ouvre cette page dans <b>Safari</b>.</li>
+      <li>Touche <b>Partager</b> (le carré avec la flèche ; il peut être rangé dans le menu <b>•••</b>).</li>
+      <li>Choisis <b>Sur l'écran d'accueil</b>, puis <b>Ajouter</b>.</li>
+      <li>Ouvre l'appli depuis ta nouvelle icône et active les notifications.</li>
+    </ol>
+    <button id="activer" class="principal" hidden>Activer les notifications</button>
+    <p id="etat" role="status"></p>
+  </section>
+
+  <article id="bataille" hidden>
+    <p id="annee"></p>
+    <h1 id="nom"></h1>
+    <p id="accroche"></p>
+    <dl>
+      <div><dt>Date</dt><dd id="date"></dd></div>
+      <div><dt>Lieu</dt><dd id="lieu"></dd></div>
+      <div><dt>Camps</dt><dd id="camps"></dd></div>
+    </dl>
+    <h2>Le contexte</h2><p id="contexte"></p>
+    <h2>Le déroulement</h2><p id="deroulement"></p>
+    <h2>Les conséquences</h2><p id="consequences"></p>
+    <aside><h2>Le détail à ressortir à table</h2><p id="anecdote"></p></aside>
+  </article>
+  <p id="erreur" role="alert" hidden></p>
+
+  <nav id="nav" aria-label="Autres jours" hidden>
+    <button id="precedent">← Veille</button>
+    <button id="suivant">Lendemain →</button>
+  </nav>
+</main>
+
+<footer>
+  <button id="partager">Inviter un ami</button>
+  <button id="arreter" hidden>Arrêter les notifications</button>
+</footer>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

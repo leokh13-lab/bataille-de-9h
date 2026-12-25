@@ -1,0 +1,13 @@
+{
+  "name": "bataille-de-9h",
+  "main": "src/index.js",
+  "compatibility_date": "2025-09-01",
+  "assets": { "directory": "./public" },
+  "durable_objects": {
+    "bindings": [{ "name": "ABONNES", "class_name": "Abonnes" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Abonnes"] }],
+  // Heures UTC : 7h = 9h à Paris l'été, 8h = 9h à Paris l'hiver. Le code écarte le
+  // mauvais créneau. :15 et :30 rattrapent les envois ratés, sans doublon.
+  "triggers": { "crons": ["0,15,30 7,8 * * *"] }
+}
