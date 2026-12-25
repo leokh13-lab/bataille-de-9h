@@ -64,13 +64,13 @@ test("batailles complètes, uniques, messages assez courts", () => {
 });
 
 test("après la dernière bataille : aucune répétition, aucun envoi", async () => {
-  assert.equal(batailles.length, 120);
-  assert.equal(DERNIER_JOUR, "2027-04-22");
+  assert.equal(batailles.length, 365);
+  assert.equal(DERNIER_JOUR, "2027-12-23");
   assert.equal(batailleDu(decaler(DERNIER_JOUR, 1)), null);
-  assert.equal(jourCourant(new Date("2027-08-01T12:00:00Z")), DERNIER_JOUR);
+  assert.equal(jourCourant(new Date("2028-08-01T12:00:00Z")), DERNIER_JOUR);
   const jours = [];
   const env = { ABONNES: { idFromName: (n) => n, get: () => ({ fetch: async (_, i) => { jours.push(i.body); return new Response("ok"); } }) } };
-  for (const h of ["2027-04-22T07:00Z", "2027-04-23T07:00Z"]) await worker.scheduled({ scheduledTime: Date.parse(h) }, env);
+  for (const h of ["2027-12-23T08:00Z", "2027-12-24T08:00Z"]) await worker.scheduled({ scheduledTime: Date.parse(h) }, env);
   assert.deepEqual(jours, [DERNIER_JOUR]);
 });
 

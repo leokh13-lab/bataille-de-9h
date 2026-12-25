@@ -15,8 +15,16 @@
 </head>
 <body>
 <header>
-  <p class="marque">La Bataille de 9h</p>
-  <p id="jour"></p>
+  <div id="image"></div>
+  <div class="barre">
+    <p class="marque">La Bataille de 9h</p>
+    <p id="jour"></p>
+  </div>
+  <div class="titre" id="titre" hidden>
+    <p id="annee"></p>
+    <h1 id="nom"></h1>
+    <p id="accroche"></p>
+  </div>
 </header>
 
 <main>
@@ -34,29 +42,28 @@
   </section>
 
   <article id="bataille" hidden>
-    <p id="annee"></p>
-    <h1 id="nom"></h1>
-    <p id="accroche"></p>
     <dl>
-      <div><dt>Date</dt><dd id="date"></dd></div>
-      <div><dt>Lieu</dt><dd id="lieu"></dd></div>
-      <div><dt>Camps</dt><dd id="camps"></dd></div>
+      <div><dt>Quand</dt><dd id="date"></dd></div>
+      <div><dt>Où</dt><dd id="lieu"></dd></div>
+      <div><dt>Qui</dt><dd id="camps"></dd></div>
     </dl>
-    <h2>Le contexte</h2><p id="contexte"></p>
-    <h2>Le déroulement</h2><p id="deroulement"></p>
-    <h2>Les conséquences</h2><p id="consequences"></p>
-    <aside><h2>Le détail à ressortir à table</h2><p id="anecdote"></p></aside>
+    <h2>Avant l'orage</h2><p id="contexte"></p>
+    <h2>La mêlée</h2><p id="deroulement"></p>
+    <h2>Ce que ça a changé</h2><p id="consequences"></p>
+    <aside><h2>À ressortir à table</h2><p id="anecdote"></p></aside>
+    <p id="credit" hidden>Image : <a id="credit-lien" target="_blank" rel="noopener"></a></p>
   </article>
   <p id="erreur" role="alert" hidden></p>
 
   <nav id="nav" aria-label="Autres jours" hidden>
-    <button id="precedent">← Veille</button>
-    <button id="suivant">Lendemain →</button>
+    <button id="precedent">← La veille</button>
+    <button id="suivant">Le lendemain →</button>
   </nav>
 </main>
 
 <footer>
-  <button id="partager">Inviter un ami</button>
+  <p>Tu connais quelqu'un qui aimerait ça au petit-déjeuner ?</p>
+  <button id="partager">Enrôler un ami</button>
   <button id="arreter" hidden>Arrêter les notifications</button>
 </footer>
 <script type="module" src="/app.js"></script>
