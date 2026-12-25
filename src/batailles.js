@@ -506,7 +506,7 @@ export const batailles = [
     "En 1451, les Français ont conquis la Guyenne, anglaise depuis trois siècles. Mais Bordeaux rappelle les Anglais, et le vieux chef John Talbot reprend la ville. En 1453, l'armée de Charles VII assiège Castillon et installe un camp retranché garni d'une puissante artillerie, organisée par les frères Bureau.",
     "Talbot voit un nuage de poussière et croit que les Français s'enfuient. Il attaque sans attendre toute son armée. En réalité, on évacuait surtout des chevaux. Ses hommes se jettent contre un retranchement hérissé de canons, qui les fauchent. Une charge de cavaliers bretons achève la déroute. Talbot est tué.",
     "Bordeaux capitule en octobre. Il ne reste aux Anglais que Calais. Aucun traité ne marque la fin de la guerre, mais les historiens la placent là.",
-    "Libéré autrefois par les Français, Talbot avait promis de ne plus porter d'armure contre eux. Il aurait combattu sans."),
+    "Libéré autrefois par les Français, Talbot avait promis de ne plus porter d'armure contre leur roi. Il tint parole et combattit sans."),
 
   b("Marengo", "1800", "14 juin 1800", "Piémont, Italie",
     "France de Bonaparte contre Autriche",
@@ -740,7 +740,7 @@ export const batailles = [
     "En deux semaines, les Français comptent plus de 130 000 hommes hors de combat, dont environ 30 000 morts. Pétain remplace Nivelle, améliore les permissions et la nourriture. Des centaines de condamnations à mort sont prononcées, une trentaine exécutées pour ces faits.",
     "Le chemin doit son nom aux filles de Louis XV, qui l'empruntaient en carrosse."),
 
-  b("L'Hydaspe", "326 av. J.-C.", "Mai 326 av. J.-C.", "Pendjab, actuel Pakistan",
+  b("L'Hydaspe", "326 av. J.-C.", "Mai (ou juillet) 326 av. J.-C.", "Pendjab, actuel Pakistan",
     "Alexandre le Grand contre le roi Poros",
     "Alexandre face aux éléphants, au bout du monde connu.",
     "Maître de l'Empire perse, Alexandre pousse jusqu'à l'Indus. Le roi Poros refuse de se soumettre et l'attend derrière la rivière Hydaspe, gonflée par les pluies, avec une armée comptant au moins 85 éléphants.",
@@ -1138,7 +1138,7 @@ export const batailles = [
     "Les insurgés assiègent Boston. Dans la nuit, ils fortifient une colline qui domine le port, sans être très sûrs de la bonne. Au matin, les Britanniques découvrent un fort qui n'existait pas la veille.",
     "Le général Howe débarque et fait avancer ses rangs rouges en pleine chaleur, sac au dos. Les Américains ont très peu de poudre et attendent. À une quarantaine de mètres, ils tirent. C'est un massacre. Un deuxième assaut échoue aussi. Au troisième, les défenseurs n'ont plus de munitions, se battent à coups de crosse et se replient.",
     "Les Britanniques prennent la colline, mais perdent plus de 1 000 hommes, près de la moitié des attaquants. Ils savent que la guerre sera longue.",
-    "La bataille eut surtout lieu sur la colline voisine, Breed's Hill. Le nom de Bunker Hill est resté quand même."),
+    "La bataille eut surtout lieu sur la colline voisine, Breed's Hill. Le nom de Bunker Hill est resté quand même. On ne sait pas non plus quel officier a donné le fameux ordre."),
 
   b("Kohima", "1944", "4 avril – 22 juin 1944", "Nord-est de l'Inde",
     "Britanniques et Indiens contre Japon",
@@ -1170,7 +1170,7 @@ export const batailles = [
     "Le 6 octobre 1973, jour de Kippour, l'Égypte et la Syrie attaquent par surprise. Sur le Golan, 1 400 chars syriens s'élancent contre moins de 200.",
     "Au nord, la 7e brigade d'Avigdor Ben-Gal tient une vallée. Les Syriens voient la nuit grâce à l'infrarouge, pas les Israéliens, qui tirent parfois à quelques mètres. Pendant trois jours et quatre nuits, personne ne dort. Avigdor Kahalani, grand brûlé d'une guerre précédente, regroupe une poignée de chars et remonte sur la crête. Le 9 au matin, il ne reste presque plus d'obus. Une quinzaine de blindés réparés, équipages blessés compris, arrive. Les Syriens, épuisés, reculent.",
     "Près de 500 véhicules syriens gisent dans la vallée. L'armée israélienne passe à l'offensive, mais le pays a eu très peur.",
-    "Au sud, le lieutenant Zvika Greengold combattit toute la nuit presque seul, en faisant croire à la radio qu'il était une « force »."),
+    "Au sud, le lieutenant Zvika Greengold combattit une partie de la nuit presque seul. À la radio, on croyait à toute une « force ». Le nombre de chars qu'il détruisit reste discuté."),
 
   b("Le pont du Garigliano", "1503", "29 décembre 1503", "Entre Rome et Naples",
     "France contre Espagne de Gonzalve de Cordoue",
@@ -1274,7 +1274,7 @@ export const batailles = [
     "Américains et Britanniques sont en guerre depuis 1812. La paix a été signée à Gand la veille de Noël, mais la nouvelle voyage à la voile. Le général Pakenham, beau-frère de Wellington, veut prendre La Nouvelle-Orléans.",
     "Andrew Jackson l'attend derrière un canal et un rempart de terre. Son armée est unique : soldats, tireurs du Kentucky, Noirs libres, Choctaws, créoles français et les pirates de Jean Lafitte. Au matin, le brouillard se lève trop tôt. Les échelles pour franchir le fossé ont été oubliées. Les vétérans britanniques, en pleine vue, sont fauchés. Pakenham est tué. Le combat principal dure moins d'une demi-heure.",
     "Les Britanniques perdent plus de 2 000 hommes, les Américains quelques dizaines. Jackson sera président en 1829.",
-    "Pakenham fut ramené en Angleterre dans un tonneau de rhum."),
+    "Le corps de Pakenham fut rapporté dans un tonneau de rhum et enterré en Irlande, dans le caveau familial."),
 
   b("L'expédition de Sicile", "415-413 av. J.-C.", "415 – 413 av. J.-C.", "Syracuse, Sicile",
     "Athènes contre Syracuse et Sparte",
@@ -1362,7 +1362,7 @@ export const batailles = [
     "Le Danemark et ses voisins du Nord s'unissent pour protéger leur commerce des contrôles britanniques. Londres envoie une flotte sous l'amiral Parker, avec Nelson pour second. Il propose d'attaquer par le sud, au milieu des bancs de sable.",
     "Trois de ses douze vaisseaux s'échouent avant d'avoir tiré. Les autres s'ancrent face à une ligne de navires danois et de batteries flottantes. Le duel dure des heures. De loin, Parker hisse le signal de cesser le combat. Nelson se tourne vers son capitaine : « Je n'ai qu'un œil, j'ai le droit d'être aveugle parfois. Je ne vois vraiment pas ce signal. » Puis il propose une trêve aux Danois, qui acceptent.",
     "Le Danemark quitte la ligue, bientôt dissoute. Plus de 1 500 hommes sont tués et blessés de chaque côté ou presque.",
-    "En anglais, « turning a blind eye », fermer les yeux, est resté associé à ce geste."),
+    "En anglais, « turning a blind eye », fermer les yeux, est resté associé à ce geste. Les premiers témoignages, eux, ne parlent pas de la longue-vue."),
 
   b("Inchon", "1950", "15 – 19 septembre 1950", "Près de Séoul, Corée du Sud",
     "Nations unies contre Corée du Nord",
@@ -1386,7 +1386,7 @@ export const batailles = [
     "Pour freiner la Russie, Français et Britanniques assiègent sa grande base navale de la mer Noire. Ils comptaient sur quelques semaines. Les Russes coulent leurs propres navires dans la passe et l'ingénieur Totleben fait sortir de terre des bastions.",
     "Suivent onze mois de tranchées, de boue, de choléra et de froid. Un jeune officier russe prend des notes : Léon Tolstoï. Côté anglais, Florence Nightingale réforme les hôpitaux. Le 8 septembre, à midi pile, les zouaves de Mac-Mahon se jettent sur la tour Malakoff, au moment de la relève. On le prévient qu'elle est minée. Il refuse de partir. L'assaut anglais, lui, échoue. Dans la nuit, les Russes évacuent la ville en feu.",
     "La paix est signée à Paris en 1856. La guerre a tué plusieurs centaines de milliers d'hommes, surtout de maladie.",
-    "L'avenue de Malakoff et le boulevard Sébastopol, à Paris, en gardent le souvenir."),
+    "Mac-Mahon n'a sans doute jamais prononcé la phrase : elle est surtout devenue célèbre en 1873, quand un député la raconta à l'Assemblée."),
 
   b("Les Fourches Caudines", "321 av. J.-C.", "321 av. J.-C.", "Campanie, Italie",
     "Samnites contre Rome",
@@ -1474,7 +1474,7 @@ export const batailles = [
     "Napoléon occupe Vienne, mais l'archiduc Charles attend de l'autre côté du Danube. Il jette un long pont de bateaux jusqu'à l'île Lobau et passe avec une partie de son armée. Le fleuve monte.",
     "Deux villages, Aspern et Essling, servent de points d'appui. Ils changent de mains une dizaine de fois. Masséna et Lannes tiennent face à près de 100 000 hommes. Le second jour, Lannes va percer quand le grand pont cède sous le choc de troncs, de barges et de moulins lancés dans le courant. Plus de renforts, plus de munitions. On se replie sur l'île. Un boulet brise les jambes de Lannes, assis au bord d'un fossé.",
     "C'est le premier vrai échec de Napoléon en personne. Six semaines plus tard, il gagne à Wagram.",
-    "L'Empereur pleura son ami, mort neuf jours après, le seul maréchal à le tutoyer."),
+    "L'Empereur pleura son ami, mort neuf jours après, l'un des très rares à le tutoyer encore."),
 
   b("Goose Green", "1982", "28 – 29 mai 1982", "Îles Malouines",
     "Royaume-Uni contre Argentine",
@@ -1596,11 +1596,11 @@ export const batailles = [
     "Les deux camps revendiquent la victoire et personne n'en profite. Les cités grecques, épuisées, seront bientôt à la merci de Philippe de Macédoine.",
     "Mourant, il demanda si son bouclier était sauvé et qui avait gagné, puis fit retirer le fer de sa plaie. Il conseilla à Thèbes de faire la paix."),
 
-  b("Cérisoles", "1544", "11 avril 1544", "Piémont, Italie",
+  b("Cérisoles", "1544", "14 avril 1544", "Piémont, Italie",
     "France contre Empire et Espagne",
     "Le jeune comte supplie le roi de le laisser se battre. Le roi hésite, puis jette son chapeau.",
     "François Ier et Charles Quint se font toujours la guerre. Au Piémont, le comte d'Enghien, 24 ans, assiège Carignan. Une armée impériale arrive. Il envoie Blaise de Monluc à Paris demander l'autorisation de livrer bataille.",
-    "Son discours enflamme la cour et la permission est accordée. Au matin de Pâques, les carrés de piques se rencontrent. On a mêlé des arquebusiers aux premiers rangs : les deux camps ont eu la même idée, et les premières lignes s'abattent d'un coup. Au centre, Suisses et Gascons écrasent les lansquenets. À gauche, les Français fuient. Enghien, qui se croit perdu, apprend finalement qu'il a gagné.",
+    "Son discours enflamme la cour et la permission est accordée. Le lundi de Pâques, les carrés de piques se rencontrent. On a mêlé des arquebusiers aux premiers rangs : les deux camps ont eu la même idée, et les premières lignes s'abattent d'un coup. Au centre, Suisses et Gascons écrasent les lansquenets. À gauche, les Français fuient. Enghien, qui se croit perdu, apprend finalement qu'il a gagné.",
     "Plus de 5 000 Impériaux sont tués. Mais Charles Quint et Henri VIII envahissent le nord de la France et la victoire ne sert à rien.",
     "Monluc raconta l'affaire dans ses Commentaires, qu'Henri IV appelait « la bible des soldats »."),
 
@@ -1720,7 +1720,7 @@ export const batailles = [
     "Alliés contre Allemagne",
     "Vers 17 heures, un nuage vert avance vers les tranchées. Personne ne sait ce que c'est.",
     "Ypres forme une bosse dans le front, tenue par les Alliés. Les Allemands y enterrent près de 6 000 bouteilles de chlore, idée du chimiste Fritz Haber, et attendent le bon vent.",
-    "Le 22 avril, 150 tonnes de gaz dérivent vers des territoriaux bretons et normands et des tirailleurs algériens. Les hommes suffoquent et s'enfuient, le visage bleu. Un trou de six kilomètres s'ouvre. Les Allemands, surpris de leur succès et prudents, n'ont pas assez de réserves. Les Canadiens accourent. Un médecin leur conseille de respirer à travers un mouchoir imbibé d'urine. Ils tiennent.",
+    "Le 22 avril, plus de 150 tonnes de gaz dérivent vers des territoriaux bretons et normands et des tirailleurs algériens. Les hommes suffoquent et s'enfuient, le visage bleu. Un trou de six kilomètres s'ouvre. Les Allemands, surpris de leur succès et prudents, n'ont pas assez de réserves. Les Canadiens accourent. Un médecin leur conseille de respirer à travers un mouchoir imbibé d'urine. Ils tiennent.",
     "Tous les pays utilisent bientôt les gaz. Ils feront environ 90 000 morts pendant la guerre.",
     "Haber reçut le prix Nobel de chimie pour ses engrais. Sa femme, chimiste elle aussi, se suicida quelques jours après l'attaque."),
 
@@ -1738,7 +1738,7 @@ export const batailles = [
     "Jacques II, roi catholique d'Angleterre, a été chassé en 1688 par son gendre protestant, Guillaume d'Orange. Soutenu par Louis XIV, il tente de revenir par l'Irlande. Environ 36 000 hommes contre 24 000 se retrouvent au bord de la Boyne.",
     "La veille, un boulet érafle l'épaule de Guillaume. Le matin, il envoie une partie de ses troupes en amont. Jacques croit au mouvement principal et y expédie l'essentiel de son armée, bloquée par un marécage. Les gardes hollandais traversent alors la rivière au centre, de l'eau jusqu'à la poitrine. La cavalerie irlandaise charge avec panache, puis cède.",
     "Jacques s'enfuit en France. L'Irlande catholique est soumise, et les protestants d'Irlande du Nord défilent encore chaque 12 juillet.",
-    "« Vos compatriotes courent bien, madame », dit Jacques à lady Tyrconnell. « Votre Majesté semble avoir gagné la course. »"),
+    "« Vos compatriotes courent bien, madame », aurait dit Jacques à lady Tyrconnell. « Votre Majesté semble avoir gagné la course. » L'échange est sans doute trop beau pour être vrai."),
 
   b("Les cadets de Saumur", "1940", "18 – 20 juin 1940", "Val de Loire, France",
     "Élèves de l'école de cavalerie contre Allemagne",
@@ -1778,7 +1778,7 @@ export const batailles = [
     "Charles V va être couronné à Reims. Charles le Mauvais, roi de Navarre, conteste ses droits et envoie en Normandie le captal de Buch, l'un des meilleurs chefs du temps. Bertrand du Guesclin va à sa rencontre.",
     "Les Anglo-Navarrais sont bien installés sur une colline. Pendant deux jours, Du Guesclin attend en bas. Puis il fait semblant de se replier. L'Anglais Jean Jouel n'y tient plus et dévale la pente ; le captal suit à contrecœur. Du Guesclin fait volte-face. Trente cavaliers désignés d'avance vont enlever le captal au milieu de ses hommes, et une réserve attaque de flanc.",
     "Charles V apprend la nouvelle la veille de son sacre. Du Guesclin deviendra connétable et reprendra une grande partie du pays aux Anglais.",
-    "À sa mort, le roi lui offrit un honneur unique : une sépulture à Saint-Denis, parmi les rois."),
+    "À sa mort, le roi lui offrit un honneur rarissime : une sépulture à Saint-Denis, parmi les rois."),
 
   b("Vitoria", "1813", "21 juin 1813", "Pays basque, Espagne",
     "Wellington contre Joseph Bonaparte",
@@ -1834,7 +1834,7 @@ export const batailles = [
     "Au printemps 1918, les Allemands sont de nouveau sur la Marne, à moins de 100 km de Paris. Les Français reculent. Les premières divisions américaines arrivent en renfort, dont une brigade de Marines.",
     "Un officier français conseille au capitaine Lloyd Williams de se replier. Sa réponse est entrée dans l'histoire. Le 6 juin, les Marines traversent un champ de blé, sous les mitrailleuses, pour prendre un petit bois. Ils perdent plus de 1 000 hommes en une journée. « Allez, bande d'enfants de salauds, vous voulez vivre éternellement ? », crie le sergent Dan Daly. Il faut près de trois semaines et six attaques, au couteau et à la baïonnette.",
     "Près de 10 000 Américains sont tués, blessés ou disparus. L'armée allemande comprend que le vent tourne.",
-    "Les Marines affirment que les Allemands les appelèrent « chiens du diable ». Aucune source allemande ne le confirme."),
+    "Les Marines affirment que les Allemands les appelèrent « chiens du diable ». Aucune source allemande ne le confirme. Quant aux répliques, elles ont pu être arrangées après coup."),
 
   b("Badr", "624", "Mars 624", "Près de Médine, Arabie",
     "Musulmans de Mahomet contre Mecquois",
@@ -1970,7 +1970,7 @@ export const batailles = [
     "Début 1944, Londres veut armer la Résistance avant le débarquement. Le plateau des Glières, à 1 400 mètres, est parfait pour les parachutages. Le lieutenant Tom Morel, ancien officier de Saint-Cyr, y monte avec des réfractaires au travail obligatoire, des communistes et des républicains espagnols.",
     "Ils sont bientôt environ 460. La Milice et les gendarmes de Vichy les encerclent. Morel est tué par traîtrise après un coup de main, le 10 mars. Le capitaine Anjot, qui juge la situation perdue, monte quand même le remplacer. Les bombardiers détruisent les chalets. Le 26 mars, des milliers de soldats allemands attaquent. Le soir, Anjot ordonne le repli.",
     "Environ 130 maquisards périssent, dont beaucoup arrêtés dans la vallée, torturés et fusillés. La BBC en fait un symbole.",
-    "Anjot avait mis sa tenue d'officier dans son sac, pour mourir en uniforme."),
+    "Anjot fut tué le lendemain, près de Nâves. En 1973, André Malraux inaugura sur le plateau un grand monument du sculpteur Émile Gilioli."),
 
   b("Stirling Bridge", "1297", "11 septembre 1297", "Stirling, Écosse",
     "Écossais de William Wallace contre Anglais",
@@ -1986,13 +1986,13 @@ export const batailles = [
     "Napoléon a placé son frère Joseph sur le trône d'Espagne. Le peuple s'est soulevé le 2 mai. Le général Dupont, promis au bâton de maréchal, pille Cordoue puis recule avec ses jeunes soldats et un immense convoi de butin.",
     "Il fait plus de 40 degrés. Le 19 juillet, le général Reding lui barre la route à Bailén. Dupont attaque cinq fois sans attendre d'avoir réuni ses forces. Ses hommes s'effondrent de soif. Les habitants, eux, apportent de l'eau aux Espagnols. Blessé, il demande une trêve. Le renfort de Vedel arrive trop tard… et doit se rendre aussi.",
     "Environ 18 000 Français sont pris. Malgré la promesse de les rapatrier, beaucoup mourront abandonnés sur l'îlot de Cabrera. Joseph fuit Madrid et Napoléon doit venir en personne.",
-    "Une femme, María Bellido, porteuse d'eau, continua de verser à boire après qu'une balle eut brisé sa cruche. La ville la porte sur ses armoiries."),
+    "Une femme, María Bellido, porteuse d'eau, continua de verser à boire après qu'une balle eut brisé sa cruche. La cruche trouée figure sur les armoiries de la ville."),
 
   b("Khe Sanh", "1968", "21 janvier – 9 juillet 1968", "Près du Laos, Viêt Nam",
     "États-Unis contre Nord-Viêt Nam",
     "« Je ne veux pas d'un foutu Diên Biên Phu », dit le président américain.",
     "Khe Sanh, base de Marines perdue dans les collines, surveille la piste Hô Chi Minh. En janvier 1968, au moins 20 000 soldats nord-vietnamiens l'encerclent. Lyndon Johnson suit les combats sur une maquette, à la Maison-Blanche.",
-    "Le premier jour, un obus fait sauter le dépôt : 1 500 tonnes de munitions. Environ 6 000 hommes vivent ensuite dans des trous, avec les rats. Les avions ne se posent plus que quelques minutes. Mais les B-52 larguent autour de la base près de 100 000 tonnes de bombes. Pendant ce temps, l'offensive du Têt embrase tout le pays. Khe Sanh servait-elle d'appât ? On en débat encore.",
+    "Le premier jour, un obus fait sauter le dépôt : 1 500 tonnes de munitions. Environ 6 000 hommes vivent ensuite dans des trous, avec les rats. Les avions ne se posent plus que quelques minutes. Mais les avions américains, B-52 en tête, larguent autour de la base près de 100 000 tonnes de bombes. Pendant ce temps, l'offensive du Têt embrase tout le pays. Khe Sanh servait-elle d'appât ? On en débat encore.",
     "Le siège est levé en avril après 77 jours. En juillet, les Américains rasent la base et s'en vont.",
     "Une chanson de Bruce Springsteen, Born in the U.S.A., parle d'un frère mort à Khe Sanh."),
 
@@ -2274,7 +2274,7 @@ export const batailles = [
     "L'armée de George Washington n'a connu que des défaites. New York est perdue. Il reste quelques milliers d'hommes en guenilles, dont les contrats s'achèvent le 31 décembre. Il lui faut un miracle avant.",
     "La nuit de Noël, sous la neige fondue, il traverse le fleuve Delaware au milieu des glaçons avec 2 400 soldats. Deux autres groupes échouent. Il marche quinze kilomètres. Certains hommes sont pieds nus dans la neige. À 8 heures, il tombe sur les 1 500 Hessois de Trenton. Leur colonel, Rall, est tué. En moins d'une heure, environ 900 hommes se rendent. Aucun Américain n'est tué au combat.",
     "L'espoir renaît et les engagements reprennent.",
-    "Un informateur avait remis un billet d'avertissement à Rall. On le trouva, non lu, dans la poche du mort."),
+    "On raconte qu'un informateur avait remis un billet d'avertissement à Rall, et qu'on le trouva, non lu, dans sa poche après la bataille."),
 
   b("Le Vercors", "1944", "9 juin – 24 juillet 1944", "Drôme et Isère, France",
     "Résistants contre armée allemande",
@@ -2394,7 +2394,7 @@ export const batailles = [
     "En septembre 1944, l'armée allemande semble détruite. Montgomery propose un coup d'audace, l'opération Market Garden : 35 000 hommes largués du ciel prendront une série de ponts, et les blindés fonceront sur une seule route jusqu'au Rhin, à Arnhem.",
     "Des photos montrent des chars SS au repos près du but. On les ignore. La 1re division aéroportée britannique atterrit trop loin et ses radios ne marchent pas. Seul le colonel Frost atteint le pont, avec 740 hommes. Il devait tenir deux jours face à presque rien. Il en tient quatre, face à deux divisions blindées. Les chars alliés, bloqués sur leur route étroite, n'arrivent jamais.",
     "Sur environ 10 000 hommes, moins de 2 400 repassent le fleuve. L'hiver suivant, les Pays-Bas affamés comptent plus de 20 000 morts.",
-    "Le major Tatham-Warter combattit avec un parapluie. Il s'en servit pour neutraliser un véhicule blindé, en piquant l'œil du conducteur."),
+    "Le major Tatham-Warter combattit avec un parapluie. Il s'en serait servi pour neutraliser un véhicule blindé, en piquant l'œil du conducteur."),
 
   b("Ankara", "1402", "20 juillet 1402", "Ankara, Turquie",
     "Tamerlan contre Bayezid Ier",
@@ -2474,7 +2474,7 @@ export const batailles = [
     "Les Britanniques réunissent environ 16 000 hommes pour envahir le Canada par le lac Champlain. Montcalm les attend au fort Carillon. Il fait construire en une journée un rempart de troncs, précédé d'arbres abattus aux branches taillées en pointe.",
     "Le général Abercromby, mal renseigné, n'attend pas ses canons. Il lance l'infanterie de front, à la baïonnette. Les soldats s'empêtrent dans les branches sous un feu continu. Il recommence toute l'après-midi. Les Écossais du Black Watch parviennent jusqu'au retranchement et y laissent plus de la moitié de leurs hommes. Le soir, Abercromby ordonne la retraite, qui tourne à la panique.",
     "Près de 2 000 Britanniques sont touchés, environ 400 Français.",
-    "Le drapeau du Québec s'inspire en partie d'une bannière dite « de Carillon », conservée depuis la bataille."),
+    "Le drapeau du Québec s'inspire en partie d'une bannière dite « de Carillon », qui aurait été portée à la bataille. Les études y voient plutôt une bannière religieuse."),
 
   b("Guadalcanal", "1942-1943", "7 août 1942 – 9 février 1943", "Îles Salomon",
     "États-Unis contre Japon",
@@ -2496,7 +2496,7 @@ export const batailles = [
     "Armée indigène de Dessalines contre France",
     "Le jour où d'anciens esclaves battent l'armée de Napoléon et fondent un pays.",
     "À Saint-Domingue, la plus riche colonie du monde, les esclaves se sont libérés dès 1793. Bonaparte y envoie des dizaines de milliers d'hommes. Toussaint Louverture est arrêté et meurt au fort de Joux. Quand on apprend que l'esclavage est rétabli ailleurs, tout le pays s'embrase.",
-    "La fièvre jaune a détruit l'armée française. Rochambeau, cruel et aux abois, tient encore le Cap. Dessalines attaque les forts, dont Vertières. Le général Capois mène l'assaut sous la mitraille. Son cheval est tué, son chapeau emporté. Il se relève en criant : « En avant ! » Les Français cessent un instant le feu pour l'applaudir.",
+    "La fièvre jaune a détruit l'armée française. Rochambeau, cruel et aux abois, tient encore le Cap. Dessalines attaque les forts, dont Vertières. Le général Capois mène l'assaut sous la mitraille. Son cheval est tué sous lui. Il se relève et repart en avant. La tradition raconte que les Français cessèrent un instant le feu pour l'applaudir.",
     "Rochambeau capitule. Haïti proclame son indépendance le 1er janvier 1804, première république noire.",
     "En 1825, la France exigea une énorme indemnité pour les anciens colons. Haïti mit plus d'un siècle à éponger cette dette."),
 
@@ -2506,7 +2506,7 @@ export const batailles = [
     "MacArthur promet que ses soldats seront chez eux pour Noël. Il ne croit pas à l'intervention chinoise. En réalité, des centaines de milliers d'hommes ont passé la frontière à pied, de nuit, cachés sous des draps blancs.",
     "Le 27 novembre, par moins 30 degrés, 120 000 Chinois encerclent environ 30 000 soldats de l'ONU, surtout des Marines, près d'un lac gelé. Les armes se bloquent, le plasma gèle dans les flacons. On fait dégeler les ampoules de morphine dans la bouche. Sur 125 km de route de montagne, les Marines se frayent un passage, avec leurs blessés et leurs morts. Un pont détruit est remplacé par des pièces larguées en parachute.",
     "Ils atteignent la mer. Des divisions chinoises entières sont hors de combat, mais la Corée du Nord est perdue pour l'ONU.",
-    "Au code radio, « Tootsie Roll » désignait les obus de mortier. On leur parachuta des tonnes de bonbons, qui, mâchés, colmatèrent des radiateurs."),
+    "Au code radio, « Tootsie Roll » désignait les obus de mortier. On raconte qu'on leur parachuta par erreur de vrais bonbons. L'erreur est contestée, mais, ramollis, ils servirent bien à boucher des radiateurs."),
 
   b("Belgrade", "1456", "4 – 22 juillet 1456", "Belgrade, Serbie",
     "Hongrois de Jean Hunyadi contre Ottomans de Mehmed II",
