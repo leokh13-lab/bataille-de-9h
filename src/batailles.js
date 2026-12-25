@@ -190,7 +190,7 @@ export const batailles = [
 
   b("Le débarquement de Normandie", "1944", "6 juin 1944", "Côtes de Normandie",
     "Alliés contre Allemagne nazie",
-    "« Ils arrivent ! » Près de 7 000 navires sortent de la brume, et l'Europe retient son souffle.",
+    "À l'aube, l'horizon se couvre de près de 7 000 navires. L'Europe retient son souffle.",
     "Les Alliés préparent depuis des mois l'ouverture d'un front à l'ouest. L'opération Fortitude, avec faux messages et chars gonflables, persuade les Allemands que l'attaque aura lieu dans le Pas-de-Calais. Une tempête oblige Eisenhower à reporter le jour J du 5 au 6 juin.",
     "Dans la nuit, des milliers de parachutistes sautent derrière les côtes. À l'aube, près de 7 000 bateaux approchent. Cinq plages sont visées : Utah, Omaha, Gold, Juno et Sword. À Omaha, les bombardements ont manqué les défenses et les Américains subissent des pertes terribles avant de gagner les hauteurs. Ailleurs, la tête de pont s'établit plus vite. Les blindés allemands de réserve tardent à intervenir.",
     "Le premier jour coûte aux Alliés plus de 10 000 hommes, dont environ 4 400 morts. La bataille de Normandie dure encore jusqu'à la fin août et ouvre la route de Paris.",
@@ -470,7 +470,7 @@ export const batailles = [
 
   b("Little Bighorn", "1876", "25 – 26 juin 1876", "Montana, États-Unis",
     "Lakotas, Cheyennes et Arapahos contre 7e de cavalerie",
-    "« Ne laissez pas les Indiens s'échapper ! » Custer vient de trouver le plus grand camp des Plaines.",
+    "« Viens. Grand village. Fais vite. Apporte des munitions. » C'est le dernier message de Custer.",
     "Un traité de 1868 garantit les Black Hills aux Lakotas. Mais on y découvre de l'or, et Washington ordonne aux groupes restés libres de rejoindre les réserves. Des milliers de personnes se rassemblent autour de chefs comme Sitting Bull et Crazy Horse, près de la rivière Little Bighorn.",
     "Le lieutenant-colonel Custer, qui craint surtout que le camp ne s'échappe, sépare son régiment en plusieurs groupes. Le major Reno attaque au sud et est repoussé avec de lourdes pertes. Custer, avec environ 210 hommes, tente de passer au nord. Des guerriers bien plus nombreux, dont certains armés de fusils à répétition, l'encerclent. Tout son détachement est tué.",
     "Le choc est énorme aux États-Unis, qui fêtent leur centenaire. L'armée intensifie la guerre. La plupart des groupes se rendent en moins d'un an et les Black Hills sont confisquées.",
@@ -2433,7 +2433,7 @@ export const batailles = [
     "150 hommes, un hôpital, des sacs de maïs. Et 4 000 guerriers qui arrivent.",
     "Ce jour-là, à Isandhlwana, les Zoulous ont écrasé une armée britannique. À quinze kilomètres, le petit poste de Rorke's Drift, une mission suédoise, sert d'hôpital et de dépôt. Des fuyards apportent la nouvelle.",
     "Le lieutenant Chard, du génie, décide de rester : avec des blessés, on serait rattrapé. On bâtit un mur de sacs de maïs et de caisses de biscuits. À 16 h 30, les Zoulous attaquent. On se bat à la baïonnette par-dessus les sacs. L'hôpital prend feu : les soldats percent les cloisons à la pioche et tirent les malades de pièce en pièce. L'assaut dure presque toute la nuit. À l'aube, les Zoulous se retirent.",
-    "17 Britanniques et au moins 350 Zoulous sont morts. Onze Victoria Cross sont décernées, record pour un régiment en une seule action.",
+    "17 Britanniques et au moins 350 Zoulous sont morts. Onze Victoria Cross sont décernées, dont sept à un seul régiment : un record pour une même action.",
     "On raconte que les Zoulous revinrent saluer les défenseurs. Le film Zoulou l'a popularisé, les historiens en doutent."),
 
   b("La fin de Spartacus", "71 av. J.-C.", "Printemps 71 av. J.-C.", "Sud de l'Italie",
@@ -2566,11 +2566,11 @@ export const batailles = [
 
   b("Stonne", "1940", "15 – 27 mai 1940", "Ardennes, France",
     "France contre Allemagne",
-    "« Il y a trois batailles que je n'oublierai jamais : Stalingrad, Monte Cassino et Stonne. »",
+    "« Trois batailles que je n'oublierai jamais : Stonne, Stalingrad et Monte Cassino. »",
     "Le 13 mai 1940, les blindés allemands percent à Sedan. Pour protéger leur flanc, ils occupent le village de Stonne, sur une butte. Les Français veulent le reprendre et couper la percée.",
     "En trois jours, il change de mains 17 fois. Le 16 mai au matin, le capitaine Pierre Billotte entre dans la rue principale avec son char B1 bis, l'Eure. Une colonne allemande y est arrêtée. Il tire sur le premier, puis sur le dernier, et remonte la file. Treize chars détruits. Son blindage a reçu 140 impacts, aucun ne l'a percé. Le régiment Grossdeutschland est saigné à blanc.",
     "Les Français perdent finalement le village et la campagne. Mais ils se sont battus, avec environ 60 000 morts en six semaines.",
-    "Les Allemands l'appelèrent « le Verdun de 1940 ». Des chars des deux camps y sont encore exposés."),
+    "On la surnomma « le Verdun de 1940 ». La phrase sur les trois batailles est attribuée à un officier allemand, sans preuve solide. Des chars des deux camps y sont encore exposés."),
 
   b("Antioche", "1097-1098", "Octobre 1097 – juin 1098", "Antakya, Turquie",
     "Première croisade contre Turcs",
