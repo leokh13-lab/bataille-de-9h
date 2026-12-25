@@ -27,6 +27,7 @@ Ne change plus d'adresse ensuite : chaque ami devrait se réinscrire.
 
 ## Modifier
 
-- Batailles : `src/batailles.js`. Il y en a 60, puis le cycle recommence.
+- Batailles : `src/batailles.js`. Il y en a 120, une par jour, sans répétition.
+  La dernière part le 22 avril 2027. Ensuite, plus d'envoi tant qu'on n'en ajoute pas à la fin.
 - Heure : `HEURE` dans `src/calendrier.js` **et** `crons` (en UTC) dans `wrangler.jsonc`.
 - Tests : `npm test`. En local : `npm run dev`.

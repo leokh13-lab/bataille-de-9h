@@ -52,6 +52,7 @@ export default {
   async scheduled(event, env) {
     const { jour, heure } = aParis(new Date(event.scheduledTime));
     if (heure !== HEURE) return;
+    if (!batailleDu(jour)) return console.warn("Plus de bataille à envoyer : compléter src/batailles.js");
     const r = await registre(env).fetch("https://interne/diffuser", { method: "POST", body: jour });
     console.log("Envoi du", jour, await r.text());
   },

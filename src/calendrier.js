@@ -18,13 +18,17 @@ export function decaler(jour, n) {
   return new Date(Date.parse(jour) + n * JOUR_MS).toISOString().slice(0, 10);
 }
 
+// Dernier jour couvert : ensuite, l'appli reste dessus et n'envoie plus rien, plutôt que de se répéter.
+export const DERNIER_JOUR = decaler(PREMIER_JOUR, batailles.length - 1);
+
 // La bataille du jour n'est dévoilée qu'à 9h : avant, on reste sur celle de la veille.
 export function jourCourant(date) {
   const { jour, heure } = aParis(date);
-  return heure < HEURE ? decaler(jour, -1) : jour;
+  const devoile = heure < HEURE ? decaler(jour, -1) : jour;
+  return devoile > DERNIER_JOUR ? DERNIER_JOUR : devoile;
 }
 
 export function batailleDu(jour) {
   const n = Math.round((Date.parse(jour) - Date.parse(PREMIER_JOUR)) / JOUR_MS);
-  return n >= 0 ? batailles[n % batailles.length] : null;
+  return batailles[n] ?? null;
 }

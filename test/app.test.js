@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { createECDH, randomBytes, webcrypto as wc } from "node:crypto";
 import * as ece from "http_ece";
 import worker, { Abonnes, abonnementValide, messageDu } from "../src/index.js";
-import { aParis, jourCourant, batailleDu, decaler } from "../src/calendrier.js";
+import { DERNIER_JOUR, aParis, jourCourant, batailleDu, decaler } from "../src/calendrier.js";
 import { batailles } from "../src/batailles.js";
 import { deB64url } from "../src/push.js";
 
@@ -47,9 +47,9 @@ test("9h à Paris, été comme hiver", () => {
 test("le planning n'envoie qu'au créneau de 9h", async () => {
   const jours = [];
   const env = { ABONNES: { idFromName: (n) => n, get: () => ({ fetch: async (_, i) => { jours.push(i.body); return new Response("ok"); } }) } };
-  for (const h of ["2027-01-15T07:00Z", "2027-01-15T08:00Z", "2027-07-15T07:00Z", "2027-07-15T08:00Z"])
+  for (const h of ["2027-01-15T07:00Z", "2027-01-15T08:00Z", "2027-04-15T07:00Z", "2027-04-15T08:00Z"])
     await worker.scheduled({ scheduledTime: Date.parse(h) }, env);
-  assert.deepEqual(jours, ["2027-01-15", "2027-07-15"]);
+  assert.deepEqual(jours, ["2027-01-15", "2027-04-15"]);
 });
 
 test("batailles complètes, uniques, messages assez courts", () => {
@@ -61,6 +61,17 @@ test("batailles complètes, uniques, messages assez courts", () => {
     assert.equal(batailleDu(decaler("2026-12-24", i)), b);
   });
   assert.equal(batailleDu("2026-12-23"), null);
+});
+
+test("après la dernière bataille : aucune répétition, aucun envoi", async () => {
+  assert.equal(batailles.length, 120);
+  assert.equal(DERNIER_JOUR, "2027-04-22");
+  assert.equal(batailleDu(decaler(DERNIER_JOUR, 1)), null);
+  assert.equal(jourCourant(new Date("2027-08-01T12:00:00Z")), DERNIER_JOUR);
+  const jours = [];
+  const env = { ABONNES: { idFromName: (n) => n, get: () => ({ fetch: async (_, i) => { jours.push(i.body); return new Response("ok"); } }) } };
+  for (const h of ["2027-04-22T07:00Z", "2027-04-23T07:00Z"]) await worker.scheduled({ scheduledTime: Date.parse(h) }, env);
+  assert.deepEqual(jours, [DERNIER_JOUR]);
 });
 
 test("l'API ne dévoile pas les jours futurs", async () => {
@@ -106,9 +117,9 @@ test("diffusion : sans doublon, rattrape les échecs, oublie les applis supprim�
   for (const id of ["ok", "panne", "parti"]) await poster(r, telephone(id).abo);
   appels.length = 0;
   statuts = { panne: 500, parti: 410 };
-  assert.deepEqual(await r.diffuser("2030-01-01"), { envoyees: 1, echecs: 2 });
+  assert.deepEqual(await r.diffuser("2027-02-01"), { envoyees: 1, echecs: 2 });
   statuts = {};
-  assert.deepEqual(await r.diffuser("2030-01-01"), { envoyees: 1, echecs: 0 });
+  assert.deepEqual(await r.diffuser("2027-02-01"), { envoyees: 1, echecs: 0 });
   assert.equal(appels.length, 4);
   assert.equal([...m.keys()].filter((k) => k.startsWith("abo:")).length, 2);
 });
@@ -119,5 +130,5 @@ test("désinscription", async (t) => {
   const { abo } = telephone("a");
   await poster(r, abo);
   assert.equal((await poster(r, { endpoint: abo.endpoint }, "DELETE")).status, 200);
-  assert.deepEqual(await r.diffuser("2030-01-01"), { envoyees: 0, echecs: 0 });
+  assert.deepEqual(await r.diffuser("2027-02-01"), { envoyees: 0, echecs: 0 });
 });
