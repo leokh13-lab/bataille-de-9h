@@ -1,4 +1,5 @@
 import { genererCles, envoyer, deB64url } from "./push.js";
+import { images } from "./images.js";
 import { HEURE, aParis, jourCourant, decaler, batailleDu } from "./calendrier.js";
 
 // Limite du forfait gratuit Cloudflare : 50 requêtes sortantes par exécution.
@@ -38,7 +39,7 @@ export default {
       if (!bataille) return json({ erreur: "Pas de bataille à cette date." }, 404);
       const veille = decaler(jour, -1);
       return json({
-        jour, bataille,
+        jour, bataille: { ...bataille, image: images[bataille.nom] },
         precedent: batailleDu(veille) ? veille : null,
         suivant: jour < dernier ? decaler(jour, 1) : null,
       });
