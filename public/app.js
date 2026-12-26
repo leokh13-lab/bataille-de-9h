@@ -22,7 +22,7 @@ function illustrer(b) {
   img.onload = () => {
     if ($("nom").textContent !== b.nom) return; // on a déjà changé de jour
     $("image").replaceChildren(img);
-    $("legende").textContent = b.image.legende;
+    $("legende").textContent = `${b.image.legende} ·`;
     $("credit-lien").textContent = b.image.credit;
     $("credit-lien").href = b.image.page;
     $("credit").hidden = false;

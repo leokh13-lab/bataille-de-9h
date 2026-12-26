@@ -30,5 +30,8 @@ Ne change plus d'adresse ensuite : chaque ami devrait se réinscrire.
 - Batailles : `src/batailles.js`. Il y en a 365, une par jour, sans répétition.
   La dernière part le 23 décembre 2027. Ensuite, plus d'envoi tant qu'on n'en ajoute pas à la fin.
 - Illustrations : dessinées en SVG par `public/scenes.js` selon l'époque et le lieu de chaque bataille.
+  Quand `src/images.js` a une entrée pour la bataille, une peinture ou une photo d'époque prend la place du dessin.
+- Images : fichiers dans `public/img/` (réduits à 900 px), venus de Wikimedia Commons. La légende, l'auteur, la
+  licence et la page d'origine sont dans `src/images.js` ; garder ces crédits, les licences l'exigent.
 - Heure : `HEURE` dans `src/calendrier.js` **et** `crons` (en UTC) dans `wrangler.jsonc`.
 - Tests : `npm test`. En local : `npm run dev`.

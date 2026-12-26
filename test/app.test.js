@@ -5,6 +5,8 @@ import * as ece from "http_ece";
 import worker, { Abonnes, abonnementValide, messageDu } from "../src/index.js";
 import { DERNIER_JOUR, aParis, jourCourant, batailleDu, decaler } from "../src/calendrier.js";
 import { batailles } from "../src/batailles.js";
+import { existsSync } from "node:fs";
+import { images } from "../src/images.js";
 import { deB64url } from "../src/push.js";
 
 function telephone(id) {
@@ -61,6 +63,16 @@ test("batailles complètes, uniques, messages assez courts", () => {
     assert.equal(batailleDu(decaler("2026-12-24", i)), b);
   });
   assert.equal(batailleDu("2026-12-23"), null);
+});
+
+test("images : bataille connue, fichier présent, crédit et source", () => {
+  const noms = new Set(batailles.map((b) => b.nom));
+  for (const [nom, i] of Object.entries(images)) {
+    assert.ok(noms.has(nom), nom);
+    assert.ok(existsSync(`public${i.src}`), nom);
+    assert.ok(i.legende && /^.+, .+$/.test(i.credit), nom);
+    assert.match(i.page, /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/, nom);
+  }
 });
 
 test("après la dernière bataille : aucune répétition, aucun envoi", async () => {
