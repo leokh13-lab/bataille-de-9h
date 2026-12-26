@@ -35,6 +35,8 @@ async function afficher(jour) {
     const d = await r.json();
     if (!r.ok) throw new Error(d.erreur);
     for (const c of CHAMPS) $(c).textContent = d.bataille[c];
+    $("approfondir").hidden = !d.lien;
+    if (d.lien) $("approfondir-lien").href = d.lien;
     illustrer(d.bataille);
     $("annee").classList.toggle("long", d.bataille.annee.length > 5);
     $("jour").textContent = new Date(d.jour + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });

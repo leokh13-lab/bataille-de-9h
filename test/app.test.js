@@ -5,6 +5,7 @@ import * as ece from "http_ece";
 import worker, { Abonnes, abonnementValide, messageDu } from "../src/index.js";
 import { DERNIER_JOUR, aParis, jourCourant, batailleDu, decaler } from "../src/calendrier.js";
 import { batailles } from "../src/batailles.js";
+import { lienDe } from "../src/liens.js";
 import { deB64url } from "../src/push.js";
 
 function telephone(id) {
@@ -79,6 +80,13 @@ test("l'API ne dévoile pas les jours futurs", async () => {
   assert.equal((await appel("?jour=2999-01-01")).status, 404);
   assert.equal((await appel("?jour=2026-99-99")).status, 404);
   assert.equal((await worker.fetch(new Request("https://x/diffuser", { method: "POST" }), {})).status, 404);
+});
+
+test("chaque bataille a son lien pour approfondir", async () => {
+  for (const b of batailles) assert.match(lienDe(b.nom) ?? "", /^https:\/\/fr\.wikipedia\.org\/wiki\/\S+$/, b.nom);
+  assert.equal(new Set(batailles.map((b) => lienDe(b.nom))).size, batailles.length);
+  const r = await worker.fetch(new Request("https://x/api/bataille?jour=2026-12-24"), {});
+  assert.equal((await r.json()).lien, lienDe(batailles[0].nom));
 });
 
 test("refuse les adresses qui ne sont pas des services de push", () => {

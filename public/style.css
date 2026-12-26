@@ -60,6 +60,8 @@ dd { margin: 0; font-weight: 600; }
 aside { margin-top: 2.5rem; padding: 1.5rem 1.25rem; background: color-mix(in srgb, var(--ton) 82%, #000); color: #fff; border-radius: 16px; font-size: 1.125rem; }
 aside h2 { margin-top: 0; color: inherit; }
 aside p { margin: 0; }
+#approfondir { margin-top: 1.25rem; }
+#approfondir a { display: inline-block; padding: .6rem 0; color: var(--accent); font-weight: 600; }
 #credit { margin-top: 1.25rem; font-size: .875rem; color: var(--doux); overflow-wrap: anywhere; }
 #credit a { color: inherit; display: inline-block; padding: .3rem 0; }
 
