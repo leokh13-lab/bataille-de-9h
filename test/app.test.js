@@ -7,6 +7,8 @@ import { DERNIER_JOUR, aParis, jourCourant, batailleDu, decaler } from "../src/c
 import { batailles } from "../src/batailles.js";
 import { existsSync } from "node:fs";
 import { images } from "../src/images.js";
+import { images2 } from "../src/images2.js";
+import { forces } from "../src/forces.js";
 import { deB64url } from "../src/push.js";
 
 function telephone(id) {
@@ -67,12 +69,33 @@ test("batailles complètes, uniques, messages assez courts", () => {
 
 test("images : bataille connue, fichier présent, crédit et source", () => {
   const noms = new Set(batailles.map((b) => b.nom));
-  for (const [nom, i] of Object.entries(images)) {
+  for (const [nom, i] of [...Object.entries(images), ...Object.entries(images2)]) {
     assert.ok(noms.has(nom), nom);
     assert.ok(existsSync(`public${i.src}`), nom);
     assert.ok(i.legende && /^.+, .+$/.test(i.credit), nom);
     assert.match(i.page, /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/, nom);
   }
+});
+
+test("secondes images : dimensions et légende propre", () => {
+  for (const [nom, i] of Object.entries(images2)) {
+    assert.ok(i.largeur > 0 && i.hauteur > 0, nom);
+    assert.notEqual(i.src, images[nom]?.src, nom);
+    assert.notEqual(i.page, images[nom]?.page, `${nom} : deux fois la même image`);
+  }
+});
+
+test("forces en présence : deux camps complets pour chaque bataille", async () => {
+  assert.deepEqual(Object.keys(forces), batailles.map((b) => b.nom));
+  for (const [nom, camps] of Object.entries(forces)) {
+    assert.equal(camps.length, 2, nom);
+    for (const camp of camps) {
+      assert.equal(camp.length, 4, nom);
+      for (const c of camp) assert.ok(c.length > 1 && c.length < 100, `${nom} : ${c}`);
+    }
+  }
+  const { bataille } = await (await worker.fetch(new Request("https://x/api/bataille?jour=2026-12-24"), {})).json();
+  assert.deepEqual(bataille.forces, forces[bataille.nom]);
 });
 
 test("après la dernière bataille : aucune répétition, aucun envoi", async () => {

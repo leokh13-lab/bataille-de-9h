@@ -15,6 +15,7 @@ function illustrer(b) {
   document.querySelector("meta[name=theme-color]").content = l.pres;
   $("image").innerHTML = scene(b); // SVG construit par nos soins, sans texte extérieur
   $("credit").hidden = true;
+  illustrerRecit(b);
   if (!b.image) return;
   const img = new Image();
   img.alt = "";
@@ -22,12 +23,37 @@ function illustrer(b) {
   img.onload = () => {
     if ($("nom").textContent !== b.nom) return; // on a déjà changé de jour
     $("image").replaceChildren(img);
-    $("legende").textContent = `${b.image.legende} ·`;
+    $("legende").textContent = b.image.legende === "Image" ? "Image du haut ·" : `Image du haut : ${b.image.legende} ·`;
     $("credit-lien").textContent = b.image.credit;
     $("credit-lien").href = b.image.page;
     $("credit").hidden = false;
   };
   img.src = b.image.src;
+}
+
+// La seconde image, au milieu du récit, avec sa légende et son crédit dessous.
+function illustrerRecit(b) {
+  const cadre = $("image2");
+  cadre.hidden = true;
+  cadre.replaceChildren();
+  if (!b.image2) return;
+  const img = new Image(b.image2.largeur, b.image2.hauteur);
+  img.alt = "";
+  img.onerror = () => { if (cadre.contains(img)) cadre.hidden = true; };
+  const credit = document.createElement("a");
+  Object.assign(credit, { href: b.image2.page, target: "_blank", rel: "noopener", textContent: b.image2.credit });
+  const legende = document.createElement("figcaption");
+  legende.append(b.image2.legende, " · ", credit);
+  cadre.append(img, legende);
+  cadre.hidden = false;
+  img.src = b.image2.src;
+}
+
+// Une colonne par camp : nom, chefs, effectifs, pertes.
+function comparer(forces) {
+  forces.forEach((camp, colonne) => {
+    document.querySelectorAll("table tr").forEach((ligne, i) => { ligne.children[colonne + 1].textContent = camp[i]; });
+  });
 }
 
 async function afficher(jour) {
@@ -36,6 +62,7 @@ async function afficher(jour) {
     const d = await r.json();
     if (!r.ok) throw new Error(d.erreur);
     for (const c of CHAMPS) $(c).textContent = d.bataille[c];
+    comparer(d.bataille.forces);
     illustrer(d.bataille);
     $("annee").classList.toggle("long", d.bataille.annee.length > 5);
     $("jour").textContent = new Date(d.jour + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });

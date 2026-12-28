@@ -33,5 +33,7 @@ Ne change plus d'adresse ensuite : chaque ami devrait se réinscrire.
   Quand `src/images.js` a une entrée pour la bataille, une peinture ou une photo d'époque prend la place du dessin.
 - Images : fichiers dans `public/img/` (réduits à 900 px), venus de Wikimedia Commons. La légende, l'auteur, la
   licence et la page d'origine sont dans `src/images.js` ; garder ces crédits, les licences l'exigent.
+  Une seconde image peut illustrer le milieu du récit : même principe, dans `src/images2.js`, fichiers `NNN-2.webp`.
+- Tableau des forces : `src/forces.js`. Deux camps par bataille, avec chefs, effectifs et pertes.
 - Heure : `HEURE` dans `src/calendrier.js` **et** `crons` (en UTC) dans `wrangler.jsonc`.
 - Tests : `npm test`. En local : `npm run dev`.
