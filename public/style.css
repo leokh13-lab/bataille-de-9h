@@ -52,7 +52,7 @@ main, footer { max-width: 40rem; margin: 0 auto; padding: 1.5rem 1.25rem; }
 #etat:not(:empty) { margin-top: .75rem; }
 
 h2 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -.015em; margin: 2.25rem 0 .5rem; color: var(--accent); }
-article > p { margin: 0; text-wrap: pretty; }
+article > p { margin: 0; text-wrap: pretty; white-space: pre-line; }
 dl { margin: 0; }
 dl div { display: grid; grid-template-columns: 4.5rem 1fr; padding: .6rem 0; border-bottom: 1px solid var(--trait); }
 dt { color: var(--doux); }
