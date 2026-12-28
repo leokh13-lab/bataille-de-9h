@@ -2,6 +2,8 @@ import { scene, lumiere } from "/scenes.js";
 
 const $ = (id) => document.getElementById(id);
 const CHAMPS = ["nom", "annee", "date", "lieu", "camps", "accroche", "contexte", "deroulement", "consequences", "anecdote"];
+// Évite de couper « guillemets », ponctuation haute et milliers en bout de ligne.
+const insecable = (t) => t.replace(/« /g, "«\u00a0").replace(/ ([»!?:;%])/g, "\u00a0$1").replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u00a0");
 
 /* ---------- La bataille ---------- */
 let voisins = {};
@@ -61,7 +63,7 @@ async function afficher(jour) {
     const r = await fetch("/api/bataille" + (jour ? "?jour=" + encodeURIComponent(jour) : ""));
     const d = await r.json();
     if (!r.ok) throw new Error(d.erreur);
-    for (const c of CHAMPS) $(c).textContent = d.bataille[c];
+    for (const c of CHAMPS) $(c).textContent = c === "nom" ? d.bataille[c] : insecable(d.bataille[c]);
     comparer(d.bataille.forces);
     illustrer(d.bataille);
     $("annee").classList.toggle("long", d.bataille.annee.length > 5);
