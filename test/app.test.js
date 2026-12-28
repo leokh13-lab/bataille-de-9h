@@ -5,10 +5,13 @@ import * as ece from "http_ece";
 import worker, { Abonnes, abonnementValide, messageDu } from "../src/index.js";
 import { DERNIER_JOUR, aParis, jourCourant, batailleDu, decaler } from "../src/calendrier.js";
 import { batailles } from "../src/batailles.js";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { images } from "../src/images.js";
 import { images2 } from "../src/images2.js";
 import { forces } from "../src/forces.js";
+import { lieux } from "../src/lieux.js";
+import { quiz } from "../src/quiz.js";
+import { placeDu } from "../src/jeu.js";
 import { deB64url } from "../src/push.js";
 
 function telephone(id) {
@@ -183,4 +186,56 @@ test("désinscription", async (t) => {
   await poster(r, abo);
   assert.equal((await poster(r, { endpoint: abo.endpoint }, "DELETE")).status, 200);
   assert.deepEqual(await r.diffuser("2027-02-01"), { envoyees: 0, echecs: 0 });
+});
+
+test("carte, lieu et question pour chaque bataille", () => {
+  const noms = batailles.map((b) => b.nom);
+  assert.deepEqual(Object.keys(lieux), noms);
+  assert.deepEqual(Object.keys(quiz), noms);
+  noms.forEach((nom, i) => {
+    const [lat, lon, article] = lieux[nom];
+    assert.ok(Math.abs(lat) < 75 && Math.abs(lon) <= 180 && article, nom);
+    assert.match(readFileSync(`public/cartes/${String(i).padStart(3, "0")}.svg`, "utf8"), /^<svg [^]*<\/svg>$/);
+    assert.equal(new Set(quiz[nom]).size, 4, nom);
+    for (const t of quiz[nom]) assert.ok(t.trim() === t && t.length > 0 && t.length < 90, `${nom} : ${t}`);
+  });
+  const places = noms.map((_, i) => placeDu(decaler("2026-12-24", i)));
+  for (const p of [0, 1, 2]) assert.ok(places.filter((x) => x === p).length > 80, "réponses bien réparties");
+});
+
+test("archives et lien partagé : rien de futur, texte échappé", async () => {
+  const lire = (chemin) => worker.fetch(new Request("https://x" + chemin), {});
+  const liste = await (await lire("/api/archives")).json();
+  assert.equal(liste[0].jour, jourCourant(new Date()));
+  assert.equal(liste.at(-1).nom, batailles[0].nom);
+  const page = await (await lire("/b/2026-12-24")).text();
+  assert.match(page, /og:title" content="Austerlitz \(1805\)"/);
+  assert.match(page, /og:image" content="https:\/\/x\/img\//);
+  const futur = await lire("/b/2999-01-01");
+  assert.equal(futur.status, 302);
+  assert.equal(futur.headers.get("location"), "https://x/");
+});
+
+test("quiz : une seule réponse compte, le jour même, et les noms sont protégés", async () => {
+  const { r } = await registre();
+  const [a, b] = ["a".repeat(32), "b".repeat(32)];
+  const jouer = async (chemin, corps) => {
+    const x = await r.fetch(new Request("https://x/api/" + chemin, { method: "POST", body: JSON.stringify(corps) }));
+    return { statut: x.status, ...await x.json() };
+  };
+  const jour = jourCourant(new Date()), bonne = placeDu(jour), fausse = (bonne + 1) % 3;
+  assert.equal((await jouer("quiz", { joueur: a, jour, choix: fausse })).points, 0);
+  const encore = await jouer("quiz", { joueur: a, jour, choix: bonne });
+  assert.deepEqual([encore.points, encore.joues, encore.choix, encore.bonne], [0, 1, fausse, bonne]);
+  assert.equal((await jouer("quiz", { joueur: b, jour, choix: bonne })).points, 1);
+  assert.equal((await jouer("quiz", { joueur: b, jour: "2026-12-24", choix: placeDu("2026-12-24") })).joues, 1);
+  assert.deepEqual((await jouer("classement", { joueur: a })).classement, [], "sans prénom, on n'apparaît pas");
+  await jouer("joueur", { joueur: a, nom: "  Léa " });
+  assert.equal((await jouer("joueur", { joueur: b, nom: "lea" })).statut, 400);
+  const fin = await jouer("joueur", { joueur: b, nom: "Tom" });
+  assert.deepEqual(fin.classement.map((j) => [j.nom, j.points, j.moi]), [["Tom", 1, true], ["Léa", 0, false]]);
+  assert.ok(!JSON.stringify(fin).includes(a));
+  assert.equal((await jouer("joueur", { joueur: b, nom: "" })).classement.length, 1);
+  for (const c of [{ joueur: "x", jour, choix: 0 }, { joueur: a, jour: "2999-01-01", choix: 0 }, { joueur: a, jour, choix: 7 }, null])
+    assert.equal((await jouer("quiz", c)).statut, 400);
 });

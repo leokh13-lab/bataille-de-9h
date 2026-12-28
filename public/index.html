@@ -48,6 +48,10 @@
       <div><dt>Où</dt><dd id="lieu"></dd></div>
       <div><dt>Qui</dt><dd id="camps"></dd></div>
     </dl>
+    <figure id="carte" hidden>
+      <div id="carte-dessin"></div>
+      <figcaption>Villes et frontières d'aujourd'hui. Pour les batailles anciennes, l'endroit exact est souvent discuté. <a id="plans" target="_blank" rel="noopener">Ouvrir dans Plans</a></figcaption>
+    </figure>
     <h2 id="t-forces">Les forces en présence</h2>
     <table aria-labelledby="t-forces">
       <thead><tr><td></td><th scope="col"></th><th scope="col"></th></tr></thead>
@@ -63,6 +67,23 @@
     <h2>Le déroulement</h2><p id="deroulement"></p>
     <h2>Les conséquences</h2><p id="consequences"></p>
     <aside><h2>L'anecdote</h2><p id="anecdote"></p></aside>
+    <section id="quiz" hidden>
+      <h2>Le quiz</h2>
+      <p id="q-question"></p>
+      <div id="q-choix"></div>
+      <div id="q-suite" hidden>
+        <p id="q-verdict" role="status"></p>
+        <form id="q-form">
+          <label for="q-nom">Ton prénom, visible par tous les joueurs</label>
+          <div><input id="q-nom" maxlength="20" autocomplete="given-name" enterkeyhint="done"><button>Valider</button></div>
+        </form>
+        <p id="q-erreur" role="alert"></p>
+        <ol id="q-classement"></ol>
+        <button id="q-renommer" class="lien" type="button" hidden>Changer de prénom ou quitter le classement</button>
+      </div>
+    </section>
+    <button id="partager-bataille" class="principal">Envoyer cette bataille à un ami</button>
+    <p class="plus">Pour aller plus loin : <a id="article" target="_blank" rel="noopener"></a></p>
     <p id="credit" hidden><span id="legende"></span> <a id="credit-lien" target="_blank" rel="noopener"></a></p>
   </article>
   <p id="erreur" role="alert" hidden></p>
@@ -70,6 +91,7 @@
   <nav id="nav" aria-label="Autres jours" hidden>
     <button id="precedent">← La veille</button>
     <button id="suivant">Le lendemain →</button>
+    <button id="ouvrir-archives">Toutes les batailles passées</button>
   </nav>
 </main>
 
@@ -78,6 +100,15 @@
   <button id="partager">Enrôler un ami</button>
   <button id="arreter" hidden>Arrêter les notifications</button>
 </footer>
+<dialog id="archives" aria-labelledby="a-titre">
+  <div class="tete">
+    <h2 id="a-titre">Les batailles passées</h2>
+    <button id="fermer-archives">Fermer</button>
+    <input id="a-cherche" type="search" placeholder="Nom, année ou lieu" aria-label="Chercher une bataille">
+  </div>
+  <ul id="a-liste"></ul>
+  <p id="a-vide" role="status"></p>
+</dialog>
 <script type="module" src="/app.js"></script>
 </body>
 </html>

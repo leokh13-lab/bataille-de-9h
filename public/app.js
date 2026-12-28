@@ -58,6 +58,22 @@ function comparer(forces) {
   });
 }
 
+async function situer(b) {
+  $("carte").hidden = true;
+  $("plans").href = `https://maps.apple.com/?ll=${b.latitude},${b.longitude}&z=9&q=${encodeURIComponent(b.nom)}`;
+  try {
+    const r = await fetch(b.carte);
+    if (!r.ok) return;
+    const dessin = await r.text(); // SVG fabriqué par nos soins
+    if ($("nom").textContent !== b.nom) return;
+    $("carte-dessin").innerHTML = dessin;
+    const svg = $("carte-dessin").firstElementChild;
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", "Carte : " + b.lieu);
+    $("carte").hidden = false;
+  } catch { /* hors connexion : le récit suffit */ }
+}
+
 async function afficher(jour) {
   try {
     const r = await fetch("/api/bataille" + (jour ? "?jour=" + encodeURIComponent(jour) : ""));
@@ -66,6 +82,10 @@ async function afficher(jour) {
     for (const c of CHAMPS) $(c).textContent = c === "nom" ? d.bataille[c] : insecable(d.bataille[c]);
     comparer(d.bataille.forces);
     illustrer(d.bataille);
+    situer(d.bataille);
+    questionner(d);
+    $("article").textContent = d.bataille.article + ", sur Wikipédia";
+    $("article").href = "https://fr.wikipedia.org/wiki/" + encodeURIComponent(d.bataille.article.replace(/ /g, "_"));
     $("annee").classList.toggle("long", d.bataille.annee.length > 5);
     $("jour").textContent = new Date(d.jour + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
     voisins = d;
@@ -82,6 +102,143 @@ async function afficher(jour) {
 $("precedent").onclick = () => afficher(voisins.precedent);
 $("suivant").onclick = () => afficher(voisins.suivant);
 
+/* ---------- Les batailles passées ---------- */
+const simple = (t) => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+let passees = [];
+
+function lister() {
+  const mots = simple($("a-cherche").value).split(/\s+/).filter(Boolean);
+  const trouvees = passees.filter((b) => mots.every((m) => b.cle.includes(m)));
+  $("a-liste").replaceChildren(...trouvees.map((b) => {
+    const li = document.createElement("li"), bouton = document.createElement("button"), nom = document.createElement("b"), quand = document.createElement("span");
+    if (b.image) bouton.append(Object.assign(new Image(), { loading: "lazy", alt: "", src: b.image }));
+    else bouton.append(document.createElement("i"));
+    nom.textContent = b.nom;
+    quand.textContent = `${b.annee} · ${b.lieu}`;
+    const texte = document.createElement("span");
+    texte.append(nom, quand);
+    bouton.append(texte);
+    bouton.onclick = () => { $("archives").close(); afficher(b.jour); };
+    li.append(bouton);
+    return li;
+  }));
+  $("a-vide").textContent = trouvees.length ? "" : "Aucune bataille passée ne correspond.";
+}
+
+$("ouvrir-archives").onclick = async () => {
+  $("a-cherche").value = "";
+  $("a-liste").replaceChildren();
+  $("a-vide").textContent = "Chargement…";
+  $("archives").showModal();
+  try {
+    const r = await fetch("/api/archives");
+    if (!r.ok) throw 0;
+    passees = (await r.json()).map((b) => ({ ...b, cle: simple(`${b.nom} ${b.annee} ${b.lieu}`) }));
+    lister();
+  } catch {
+    $("a-vide").textContent = "Pas de connexion. Réessaie quand le réseau revient.";
+  }
+};
+$("a-cherche").oninput = lister;
+$("fermer-archives").onclick = () => $("archives").close();
+
+/* ---------- Le quiz ---------- */
+// Un numéro tiré au hasard, gardé sur ce téléphone : il ne dit rien de la personne.
+function joueur() {
+  let id = localStorage.getItem("joueur");
+  if (!id) {
+    id = Array.from(crypto.getRandomValues(new Uint8Array(16)), (o) => o.toString(16).padStart(2, "0")).join("");
+    localStorage.setItem("joueur", id);
+  }
+  return id;
+}
+
+async function jeu(chemin, corps = {}) {
+  const r = await fetch("/api/" + chemin, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ joueur: joueur(), ...corps }),
+  });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.erreur || "Le serveur ne répond pas. Réessaie.");
+  return d;
+}
+const souci = (e) => { $("q-erreur").textContent = e instanceof TypeError ? "Pas de connexion. Réessaie quand le réseau revient." : e.message; };
+
+function questionner({ jour, quiz }) {
+  $("quiz").hidden = !quiz;
+  if (!quiz) return;
+  $("q-suite").hidden = true;
+  $("q-erreur").textContent = "";
+  $("q-question").textContent = insecable(quiz.question);
+  $("q-choix").replaceChildren(...quiz.choix.map((texte, choix) => {
+    const b = document.createElement("button");
+    b.textContent = insecable(texte);
+    b.onclick = async () => {
+      const tous = [...$("q-choix").children];
+      tous.forEach((x) => (x.disabled = true));
+      $("q-suite").hidden = $("q-form").hidden = true;
+      $("q-erreur").textContent = "";
+      try {
+        const d = await jeu("quiz", { jour, choix });
+        localStorage.setItem("quiz:" + jour, JSON.stringify({ choix: d.choix, bonne: d.bonne }));
+        if (voisins.jour === jour) corriger(d, quiz.compte), classer(d);
+      } catch (e) {
+        if (voisins.jour !== jour) return;
+        tous.forEach((x) => (x.disabled = false));
+        $("q-suite").hidden = false;
+        $("q-verdict").textContent = "";
+        souci(e);
+      }
+    };
+    return b;
+  }));
+  const deja = JSON.parse(localStorage.getItem("quiz:" + jour));
+  if (!deja) return;
+  corriger(deja, quiz.compte);
+  $("q-form").hidden = true;
+  $("q-classement").replaceChildren();
+  jeu("classement").then((d) => { if (voisins.jour === jour) classer(d); }).catch(() => {});
+}
+
+function corriger({ choix, bonne }, compte) {
+  [...$("q-choix").children].forEach((b, i) => {
+    b.disabled = true;
+    b.classList.toggle("juste", i === bonne);
+    b.classList.toggle("faux", i === choix && i !== bonne);
+  });
+  const juste = choix === bonne;
+  $("q-verdict").textContent = compte
+    ? (juste ? "Bien vu, un point de plus." : "Raté ! La bonne réponse est cochée.")
+    : (juste ? "Bien vu !" : "Raté ! La bonne réponse est cochée.") + " Seule la question du jour rapporte un point.";
+  $("q-suite").hidden = false;
+}
+
+function classer({ nom, classement }) {
+  $("q-form").hidden = !!nom;
+  $("q-renommer").hidden = !nom;
+  $("q-nom").value = nom;
+  $("q-classement").replaceChildren(...classement.map((j) => {
+    const li = document.createElement("li"), qui = document.createElement("span"), score = document.createElement("b");
+    qui.textContent = j.nom + (j.moi ? " (toi)" : "");
+    score.textContent = `${j.points}\u00a0/\u00a0${j.joues}`;
+    score.setAttribute("aria-label", `${j.points} bonnes réponses sur ${j.joues}`);
+    li.classList.toggle("moi", j.moi);
+    li.append(qui, score);
+    return li;
+  }));
+}
+
+$("q-renommer").onclick = () => {
+  $("q-form").hidden = false;
+  $("q-renommer").hidden = true;
+  $("q-erreur").textContent = "Pour quitter le classement, efface ton prénom et valide.";
+  $("q-nom").focus();
+};
+$("q-form").onsubmit = async (e) => {
+  e.preventDefault();
+  $("q-erreur").textContent = "";
+  try { classer(await jeu("joueur", { nom: $("q-nom").value })); } catch (x) { souci(x); }
+};
+
 /* ---------- Les notifications ---------- */
 const iphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const installee = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
@@ -92,6 +249,8 @@ function carte(titre, texte, { etapes = false, bouton = false, essai = false } =
   $("i-etapes").hidden = !etapes;
   $("activer").hidden = !bouton;
   $("essayer").hidden = !essai;
+  // Une fois inscrit, la carte descend sous le récit : elle n'a plus à passer devant.
+  if (essai) $("nav").after($("inscription")); else $("bataille").before($("inscription"));
   $("inscription").hidden = false;
 }
 
@@ -201,13 +360,21 @@ $("arreter").onclick = async () => {
   }
 };
 
-$("partager").onclick = async () => {
-  const lien = { title: "La Bataille de 9h", text: "Une grande bataille de l'histoire, racontée chaque matin à 9h. Ça se lit le temps d'un café.", url: location.origin };
+async function partager(bouton, lien) {
+  const texte = bouton.textContent;
   try {
-    if (navigator.share) await navigator.share(lien);
-    else { await navigator.clipboard.writeText(lien.url); $("partager").textContent = "Lien copié"; }
+    if (navigator.share) return await navigator.share(lien);
+    await navigator.clipboard.writeText(lien.url);
+    bouton.textContent = "Lien copié";
+    setTimeout(() => (bouton.textContent = texte), 2500);
   } catch { /* partage annulé */ }
-};
+}
+$("partager").onclick = () => partager($("partager"), {
+  title: "La Bataille de 9h", text: "Une grande bataille de l'histoire, racontée chaque matin à 9h. Ça se lit le temps d'un café.", url: location.origin,
+});
+$("partager-bataille").onclick = () => partager($("partager-bataille"), {
+  title: voisins.bataille.nom, text: voisins.bataille.accroche, url: `${location.origin}/b/${voisins.jour}`,
+});
 
 afficher(new URLSearchParams(location.search).get("jour"));
 initialiser().catch(() => carte("Connexion impossible", "Rouvre l'appli dans un instant pour gérer les notifications."));

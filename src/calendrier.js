@@ -1,7 +1,7 @@
 import { batailles } from "./batailles.js";
 
 export const HEURE = 9;
-const PREMIER_JOUR = "2026-12-24";
+export const PREMIER_JOUR = "2026-12-24";
 const JOUR_MS = 86400000;
 
 const format = new Intl.DateTimeFormat("en-CA", {
@@ -28,7 +28,8 @@ export function jourCourant(date) {
   return devoile > DERNIER_JOUR ? DERNIER_JOUR : devoile;
 }
 
+export const numeroDu = (jour) => Math.round((Date.parse(jour) - Date.parse(PREMIER_JOUR)) / JOUR_MS);
+
 export function batailleDu(jour) {
-  const n = Math.round((Date.parse(jour) - Date.parse(PREMIER_JOUR)) / JOUR_MS);
-  return batailles[n] ?? null;
+  return batailles[numeroDu(jour)] ?? null;
 }

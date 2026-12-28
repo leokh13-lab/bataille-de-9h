@@ -2,7 +2,9 @@ import { genererCles, envoyer, deB64url } from "./push.js";
 import { images } from "./images.js";
 import { images2 } from "./images2.js";
 import { forces } from "./forces.js";
-import { HEURE, aParis, jourCourant, decaler, batailleDu } from "./calendrier.js";
+import { lieux } from "./lieux.js";
+import { questionDu, jouer, nommer, classement } from "./jeu.js";
+import { HEURE, PREMIER_JOUR, aParis, jourCourant, decaler, batailleDu, numeroDu } from "./calendrier.js";
 
 // Limite du forfait gratuit Cloudflare : 50 requêtes sortantes par exécution.
 const MAX_ABONNES = 45;
@@ -30,23 +32,61 @@ export function messageDu(jour) {
   return { titre: `⚔️ ${b.nom} (${b.annee})`, texte: b.accroche, jour };
 }
 
+// Une bataille n'est visible qu'une fois son jour venu.
+export function visible(jour) {
+  const valide = /^\d{4}-\d{2}-\d{2}$/.test(jour) && !Number.isNaN(Date.parse(jour)) && jour <= jourCourant(new Date());
+  return valide ? batailleDu(jour) : null;
+}
+
+function archives() {
+  const liste = [];
+  for (let jour = jourCourant(new Date()); jour >= PREMIER_JOUR; jour = decaler(jour, -1)) {
+    const b = batailleDu(jour);
+    liste.push({ jour, nom: b.nom, annee: b.annee, lieu: b.lieu, image: (images[b.nom] ?? images2[b.nom])?.src });
+  }
+  return liste;
+}
+
+const html = (t) => t.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+// Lien partagé : les messageries y lisent un aperçu de la bataille, puis on ouvre l'appli.
+function apercu(jour, origine) {
+  const b = visible(jour);
+  if (!b) return Response.redirect(origine + "/", 302);
+  const image = (images[b.nom] ?? images2[b.nom])?.src ?? "/icone-512.png";
+  const cible = "/?jour=" + jour;
+  return new Response(`<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>${html(b.nom)}</title>
+<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width">
+<meta property="og:type" content="article"><meta property="og:site_name" content="La Bataille de 9h">
+<meta property="og:title" content="${html(`${b.nom} (${b.annee})`)}"><meta property="og:description" content="${html(b.accroche)}">
+<meta property="og:image" content="${html(origine + image)}"><meta name="twitter:card" content="summary_large_image">
+<script>location.replace("${cible}")</script></head><body><a href="${cible}">Lire la bataille</a></body></html>`,
+  { headers: { "Content-Type": "text/html; charset=utf-8" } });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === "/api/bataille" && request.method === "GET") {
       const dernier = jourCourant(new Date());
       const jour = url.searchParams.get("jour") || dernier;
-      const valide = /^\d{4}-\d{2}-\d{2}$/.test(jour) && !Number.isNaN(Date.parse(jour)) && jour <= dernier;
-      const bataille = valide ? batailleDu(jour) : null;
+      const bataille = visible(jour);
       if (!bataille) return json({ erreur: "Pas de bataille à cette date." }, 404);
       const veille = decaler(jour, -1);
+      const [latitude, longitude, article] = lieux[bataille.nom];
       return json({
         jour,
-        bataille: { ...bataille, forces: forces[bataille.nom], image: images[bataille.nom], image2: images2[bataille.nom] },
+        bataille: { ...bataille, forces: forces[bataille.nom], image: images[bataille.nom], image2: images2[bataille.nom],
+          latitude, longitude, article, carte: `/cartes/${String(numeroDu(jour)).padStart(3, "0")}.svg` },
+        quiz: { ...questionDu(jour), compte: jour === dernier },
         precedent: batailleDu(veille) ? veille : null,
         suivant: jour < dernier ? decaler(jour, 1) : null,
       });
     }
+    if (url.pathname === "/api/archives" && request.method === "GET") return json(archives());
+    const partage = url.pathname.match(/^\/b\/([\d-]{10})$/);
+    if (partage) return apercu(partage[1], url.origin);
+    if (/^\/api\/(quiz|joueur|classement)$/.test(url.pathname) && request.method === "POST") return registre(env).fetch(request);
     if (url.pathname === "/api/cle" || url.pathname === "/api/abonnement") {
       return registre(env).fetch(request);
     }
@@ -84,12 +124,26 @@ export class Abonnes {
     if (pathname === "/api/cle") return json({ cle: this.cles.publique });
 
     const corps = await request.json().catch(() => null);
+    if (/^\/api\/(quiz|joueur|classement)$/.test(pathname)) return this.jeu(pathname, corps);
     if (request.method === "POST") return this.abonner(corps, origin);
     if (request.method === "DELETE" && typeof corps?.endpoint === "string") {
       await this.stockage.delete(await cleDe(corps.endpoint));
       return json({ ok: true });
     }
     return json({ erreur: "Requête invalide." }, 400);
+  }
+
+  async jeu(chemin, corps) {
+    if (!/^[0-9a-f]{32}$/.test(corps?.joueur)) return json({ erreur: "Requête invalide." }, 400);
+    try {
+      if (chemin === "/api/joueur") await nommer(this.stockage, corps.joueur, corps.nom);
+      const reponse = chemin === "/api/quiz"
+        ? await jouer(this.stockage, corps, visible(corps.jour) && corps.jour === jourCourant(new Date()), !!visible(corps.jour)) : {};
+      return json({ ...reponse, ...await classement(this.stockage, corps.joueur) });
+    } catch (e) {
+      if (!e.public) throw e;
+      return json({ erreur: e.message }, 400);
+    }
   }
 
   async abonner(corps, origine) {
