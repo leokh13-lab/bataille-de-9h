@@ -36,7 +36,8 @@ Ne change plus d'adresse ensuite : chaque ami devrait se réinscrire.
   Une seconde image peut illustrer le milieu du récit : même principe, dans `src/images2.js`, fichiers `NNN-2.webp`.
 - Tableau des forces : `src/forces.js`. Deux camps par bataille, avec chefs, effectifs et pertes.
 - Cartes : `public/cartes/NNN.svg`, tirées de Natural Earth (domaine public). Position et article Wikipédia : `src/lieux.js`.
-- Quiz : `src/quiz.js`, une question par bataille, la bonne réponse en premier. Le classement (`src/jeu.js`) ne garde
+- Quiz : `src/quiz.js`, une question par bataille, la bonne réponse en premier, le passage du récit qui la
+  donne en dernier. La réponse ne doit pas se trouver dans l'anecdote, un test le vérifie. Le classement (`src/jeu.js`) ne garde
   qu'un prénom choisi par le joueur et un numéro au hasard ; un prénom vidé retire du classement.
 - Hors connexion : `public/sw.js` garde les dernières batailles lues et range celle du jour dès la notification.
 - Heure : `HEURE` dans `src/calendrier.js` **et** `crons` (en UTC) dans `wrangler.jsonc`.

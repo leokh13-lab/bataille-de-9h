@@ -196,11 +196,28 @@ test("carte, lieu et question pour chaque bataille", () => {
     const [lat, lon, article] = lieux[nom];
     assert.ok(Math.abs(lat) < 75 && Math.abs(lon) <= 180 && article, nom);
     assert.match(readFileSync(`public/cartes/${String(i).padStart(3, "0")}.svg`, "utf8"), /^<svg [^]*<\/svg>$/);
-    assert.equal(new Set(quiz[nom]).size, 4, nom);
-    for (const t of quiz[nom]) assert.ok(t.trim() === t && t.length > 0 && t.length < 90, `${nom} : ${t}`);
+    assert.equal(new Set(quiz[nom]).size, 6, nom);
+    for (const t of quiz[nom].slice(0, 5)) assert.ok(t.trim() === t && t.length > 0 && t.length < 90, `${nom} : ${t}`);
   });
   const places = noms.map((_, i) => placeDu(decaler("2026-12-24", i)));
-  for (const p of [0, 1, 2]) assert.ok(places.filter((x) => x === p).length > 80, "réponses bien réparties");
+  for (const p of [0, 1, 2, 3]) assert.ok(places.filter((x) => x === p).length > 60, "réponses bien réparties");
+});
+
+const VIDES = new Set("avec dans pour leur leurs sans sont plus cette fait faire tout tous toute deux trois entre comme elle elles nous vous sous trop assez avant apres puis mais etre pendant vers contre chez".split(" "));
+const racines = (t) => new Set((t.toLowerCase().replace(/œ/g, "oe").normalize("NFD").replace(/\p{M}/gu, "").match(/[a-z0-9]+/g) ?? [])
+  .filter((m) => (m.length > 3 || /\d/.test(m)) && !VIDES.has(m)).map((m) => m.slice(0, 6)));
+const communs = (a, b) => [...racines(a)].filter((m) => racines(b).has(m));
+
+test("quiz : jamais la réponse dans l'anecdote, toujours dans le récit", () => {
+  let longues = 0;
+  for (const b of batailles) {
+    const [question, bonne, ...reste] = quiz[b.nom], passage = reste.pop();
+    assert.deepEqual(communs(bonne, b.anecdote).filter((m) => !racines(b.nom).has(m)), [], `${b.nom} : l'anecdote donne la réponse « ${bonne} »`);
+    assert.ok([b.contexte, b.deroulement, b.consequences].some((t) => t.includes(passage)), `${b.nom} : passage introuvable`);
+    assert.ok(!b.anecdote.includes(passage) && passage.length < 400, b.nom);
+    if (bonne.length > Math.max(...reste.map((r) => r.length))) longues++;
+  }
+  assert.ok(longues < batailles.length / 3, `la bonne réponse est trop souvent la plus longue (${longues})`);
 });
 
 test("archives et lien partagé : rien de futur, texte échappé", async () => {
@@ -217,18 +234,22 @@ test("archives et lien partagé : rien de futur, texte échappé", async () => {
 });
 
 test("quiz : une seule réponse compte, le jour même, et les noms sont protégés", async () => {
-  const { r } = await registre();
+  const { r, m } = await registre();
   const [a, b] = ["a".repeat(32), "b".repeat(32)];
   const jouer = async (chemin, corps) => {
     const x = await r.fetch(new Request("https://x/api/" + chemin, { method: "POST", body: JSON.stringify(corps) }));
     return { statut: x.status, ...await x.json() };
   };
-  const jour = jourCourant(new Date()), bonne = placeDu(jour), fausse = (bonne + 1) % 3;
+  const jour = jourCourant(new Date()), bonne = placeDu(jour), fausse = (bonne + 1) % 4;
   assert.equal((await jouer("quiz", { joueur: a, jour, choix: fausse })).points, 0);
   const encore = await jouer("quiz", { joueur: a, jour, choix: bonne });
   assert.deepEqual([encore.points, encore.joues, encore.choix, encore.bonne], [0, 1, fausse, bonne]);
   assert.equal((await jouer("quiz", { joueur: b, jour, choix: bonne })).points, 1);
   assert.equal((await jouer("quiz", { joueur: b, jour: "2026-12-24", choix: placeDu("2026-12-24") })).joues, 1);
+  const ancienne = "c".repeat(32);
+  m.set("joueur:" + ancienne, { nom: "", points: 3, joues: 4, dernier: jour, question: "Une autre ?", choix: 1, juste: true });
+  const rejoue = await jouer("quiz", { joueur: ancienne, jour, choix: fausse });
+  assert.deepEqual([rejoue.points, rejoue.joues, rejoue.choix], [2, 4, fausse], "question corrigée : on rejoue sans compter deux fois");
   assert.deepEqual((await jouer("classement", { joueur: a })).classement, [], "sans prénom, on n'apparaît pas");
   await jouer("joueur", { joueur: a, nom: "  Léa " });
   assert.equal((await jouer("joueur", { joueur: b, nom: "lea" })).statut, 400);

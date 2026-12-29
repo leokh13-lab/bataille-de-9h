@@ -5,10 +5,10 @@ const MAX_JOUEURS = 200;
 const refus = (message) => Object.assign(new Error(message), { public: true });
 
 // Place de la bonne réponse : change d'un jour à l'autre, mais reste la même pour tout le monde.
-export const placeDu = (jour) => ((numeroDu(jour) * 7 + 3) % 11) % 3;
+export const placeDu = (jour) => ((numeroDu(jour) * 7 + 3) % 11) % 4;
 
 export function questionDu(jour) {
-  const [question, bonne, ...choix] = quiz[batailleDu(jour).nom];
+  const [question, bonne, ...choix] = quiz[batailleDu(jour).nom].slice(0, 5);
   choix.splice(placeDu(jour), 0, bonne);
   return { question, choix };
 }
@@ -22,15 +22,22 @@ async function joueur(stockage, id) {
 
 // Seule la première réponse, donnée le jour même, compte pour le classement.
 export async function jouer(stockage, { joueur: id, jour, choix }, compte, existe) {
-  if (!existe || ![0, 1, 2].includes(choix)) throw refus("Requête invalide.");
+  if (!existe || ![0, 1, 2, 3].includes(choix)) throw refus("Requête invalide.");
+  const [question, , , , , passage] = quiz[batailleDu(jour).nom];
   const bonne = placeDu(jour);
-  if (!compte) return { bonne, choix };
+  if (!compte) return { bonne, choix, passage };
   const j = await joueur(stockage, id);
-  if (j.dernier === jour) return { bonne, choix: j.choix };
+  if (j.dernier === jour && j.question === question) return { bonne, choix: j.choix, passage };
+  // Question corrigée dans la journée : la réponse à l'ancienne est annulée, on rejoue.
+  if (j.dernier === jour) {
+    j.joues--;
+    j.points -= (j.juste ?? j.choix === ((numeroDu(jour) * 7 + 3) % 11) % 3) ? 1 : 0; // avant : trois choix
+  }
+  const juste = choix === bonne;
   await stockage.put("joueur:" + id, {
-    ...j, dernier: jour, choix, joues: j.joues + 1, points: j.points + (choix === bonne ? 1 : 0),
+    ...j, dernier: jour, question, choix, juste, joues: j.joues + 1, points: j.points + (juste ? 1 : 0),
   });
-  return { bonne, choix };
+  return { bonne, choix, passage };
 }
 
 // Un nom vide retire du classement.

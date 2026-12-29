@@ -179,19 +179,19 @@ function questionner({ jour, quiz }) {
       $("q-erreur").textContent = "";
       try {
         const d = await jeu("quiz", { jour, choix });
-        localStorage.setItem("quiz:" + jour, JSON.stringify({ choix: d.choix, bonne: d.bonne }));
+        localStorage.setItem("quiz2:" + jour, JSON.stringify({ choix: d.choix, bonne: d.bonne, passage: d.passage }));
         if (voisins.jour === jour) corriger(d, quiz.compte), classer(d);
       } catch (e) {
         if (voisins.jour !== jour) return;
         tous.forEach((x) => (x.disabled = false));
         $("q-suite").hidden = false;
-        $("q-verdict").textContent = "";
+        $("q-verdict").textContent = $("q-passage").textContent = "";
         souci(e);
       }
     };
     return b;
   }));
-  const deja = JSON.parse(localStorage.getItem("quiz:" + jour));
+  const deja = JSON.parse(localStorage.getItem("quiz2:" + jour));
   if (!deja) return;
   corriger(deja, quiz.compte);
   $("q-form").hidden = true;
@@ -199,7 +199,7 @@ function questionner({ jour, quiz }) {
   jeu("classement").then((d) => { if (voisins.jour === jour) classer(d); }).catch(() => {});
 }
 
-function corriger({ choix, bonne }, compte) {
+function corriger({ choix, bonne, passage }, compte) {
   [...$("q-choix").children].forEach((b, i) => {
     b.disabled = true;
     b.classList.toggle("juste", i === bonne);
@@ -209,6 +209,7 @@ function corriger({ choix, bonne }, compte) {
   $("q-verdict").textContent = compte
     ? (juste ? "Bien vu, un point de plus." : "Raté ! La bonne réponse est cochée.")
     : (juste ? "Bien vu !" : "Raté ! La bonne réponse est cochée.") + " Seule la question du jour rapporte un point.";
+  $("q-passage").textContent = insecable(passage);
   $("q-suite").hidden = false;
 }
 

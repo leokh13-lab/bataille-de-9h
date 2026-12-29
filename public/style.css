@@ -105,6 +105,8 @@ aside p { margin: 0; }
 #q-choix .faux { border-color: #c8453b; background: #c8453b1f; }
 #q-choix .faux::after { content: "✗"; font-weight: 800; }
 #q-suite { margin-top: 1rem; }
+#q-passage { margin: .6rem 0 0; padding-left: .9rem; border-left: 3px solid var(--trait); color: var(--doux); }
+#q-passage:empty { display: none; }
 #q-form { margin-top: 1rem; }
 #q-form div { display: flex; gap: .6rem; margin-top: .35rem; }
 #q-erreur:not(:empty) { margin-top: .6rem; color: var(--doux); }
